@@ -380,10 +380,27 @@ body.bigText #pauseBtn,body.bigText #bagBtn{font-size:18px}
  #pauseBtn,#bagBtn{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){#rotateHint .phone{animation:none}}
+
+/* ===== v13 hub/classes: aviso girar pequeno e fora do HUD, HUD horizontal sem sobreposição ===== */
+#rotateHint{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);font-size:12px;padding:5px 12px;opacity:.94;z-index:9;transition:opacity .6s}
+#rotateHint.hide{opacity:0}
+@media(orientation:portrait){#hud{top:calc(env(safe-area-inset-top,0px) + 8px)}#quest{max-width:44vw;font-size:13px}#minimap{width:128px;height:42px;top:calc(env(safe-area-inset-top,0px) + 118px)}#message{max-width:min(78vw,430px);font-size:13.5px;padding:7px 11px}}
+@media(orientation:landscape){
+ #quest{max-width:25vw;font-size:13px;line-height:1.3}
+ #stats{max-width:52vw}
+ #minimap{width:138px;height:45px;top:calc(env(safe-area-inset-top,0px) + 82px);right:10px}
+ #rescueBtn{top:calc(env(safe-area-inset-top,0px) + 82px);min-height:40px;font-size:13px;padding:7px 12px}
+ #studyBtn{top:calc(env(safe-area-inset-top,0px) + 128px);min-height:40px;font-size:13px;padding:7px 12px}
+ #extraBtn{top:calc(env(safe-area-inset-top,0px) + 174px);min-height:40px;font-size:13px;padding:7px 12px}
+ #message{top:calc(env(safe-area-inset-top,0px) + 84px);max-width:min(44vw,520px);font-size:13.5px;padding:7px 12px}
+ #bossBar{top:calc(env(safe-area-inset-top,0px) + 118px)}
+}
+#message{pointer-events:none}
+.actionTouch.cd{filter:grayscale(.55) brightness(.75)}
 </style></head><body>
 <canvas id="game"></canvas>
 <div id="rotateHint" role="status"><span class="phone">📱</span><span>Gire o celular — o FonoQuest fica melhor na horizontal ↔</span></div>
-<div id="hud"><div class="panel" id="stats"><span class="heroCrystal" title="Herói da Comunicação"><img src="arte/sprite-heroi.webp" alt="" decoding="async"></span><span class="barStack"><span class="barRow"><span class="ico">〰️</span><span id="lifebar" title="Vida — onda sonora"><span id="lifefill" style="display:block"></span></span><b id="life">100</b></span><span class="barRow"><span class="ico">⚡</span><span id="enbar" title="Energia"><span id="enfill" style="display:block"></span></span><b id="energy">100</b></span><span class="barRow"><span class="ico">⭐</span><span id="xpbar" title="Experiência"><span id="xpfill" style="display:block"></span></span><span>Nv. <b id="level">1</b></span></span></span><span class="statChips"><span>🪙 <b id="coins">0</b> · 🧪 <b id="potions">1</b></span><span>💠 <b id="frags">0</b> <span id="allyHud" title="Aliados recrutados"></span></span></span></div>
+<div id="hud"><div class="panel" id="stats"><span class="heroCrystal" title="Herói da Comunicação"><img src="arte/sprite-heroi-blocky.webp" alt="" decoding="async"></span><span class="barStack"><span class="barRow"><span class="ico">〰️</span><span id="lifebar" title="Vida — onda sonora"><span id="lifefill" style="display:block"></span></span><b id="life">100</b></span><span class="barRow"><span class="ico">⚡</span><span id="enbar" title="Energia"><span id="enfill" style="display:block"></span></span><b id="energy">100</b></span><span class="barRow"><span class="ico">⭐</span><span id="xpbar" title="Experiência"><span id="xpfill" style="display:block"></span></span><span>Nv. <b id="level">1</b></span></span></span><span class="statChips"><span>🪙 <b id="coins">0</b> · 🧪 <b id="potions">1</b></span><span>💠 <b id="frags">0</b> <span id="allyHud" title="Aliados recrutados"></span></span></span></div>
 <div class="panel" id="quest"><b id="worldName">Floresta da Linguagem</b><br><span id="questText">Fale com Lia.</span></div></div>
 <canvas id="minimap" width="336" height="112" title="Toque para abrir o mapa grande (tecla M)"></canvas>
 <button id="rescueBtn" type="button" title="Voltar para a estrada (tecla R)">⌂ Estrada</button>
@@ -714,7 +731,7 @@ function dialogArtFor(title){const t=String(title||"");
  if(/salvou o Reino/.test(t))return ART.relic[3];
  return null}
 
-const state={version:4,heroName:"Arthur",px:240,py:1294,started:false,region:0,stage:0,frags:0,xp:0,coins:0,level:1,life:100,maxLife:100,potions:2,sword:1,armor:0,boots:0,energy:100,powerSel:0,relics:[],done:[],bossDown:false,minibossDown:[false,false,false],finished:false,challenge:null,study:[],studyKnown:[],ach:[],stats:{kills:0,powers:0},daily:{last:'',streak:0,best:0,total:0},muted:false,bigText:false,vibrate:true,srs:{},voice:{last:"",best:0,total:0,doneKey:""},ranking:[],playSec:0,fragBank:[0,0,0,0],runesOwned:[],runesEq:[],allies:[],respawn:{},shrineDay:{},caseIdx:0};
+const state={version:4,heroName:"Arthur",px:240,py:1294,started:false,region:0,stage:0,frags:0,xp:0,coins:0,level:1,life:100,maxLife:100,potions:2,sword:1,armor:0,boots:0,energy:100,powerSel:0,relics:[],done:[],bossDown:false,minibossDown:[false,false,false],finished:false,challenge:null,study:[],studyKnown:[],ach:[],stats:{kills:0,powers:0},daily:{last:'',streak:0,best:0,total:0},muted:false,bigText:false,vibrate:true,srs:{},voice:{last:"",best:0,total:0,doneKey:""},ranking:[],playSec:0,fragBank:[0,0,0,0],runesOwned:[],runesEq:[],allies:[],respawn:{},shrineDay:{},caseIdx:0,fonoClass:"",classPts:0,classTree:{},vilaLevel:0,hubDay:"",eventDay:{},gearOwned:[],gearEq:{}};
 // ---------- modo estudo: termos = conteúdo que o jogo já ensina (quiz + desafios) ----------
 const STUDY_TERMS=[
 {id:"q0-0",region:0,term:"Alteração semântico-lexical",def:"Sinal típico: dificuldade de acesso lexical com circunlóquios e parafasias semânticas. Circunlóquios e parafasias semânticas apontam para o nível semântico-lexical."},
@@ -776,9 +793,9 @@ function unlockAch(id){if(!ACH_IDS.includes(id)||state.ach.includes(id))return f
 function pumpAchQueue(){if(achShowing||!achQueue.length)return;
  if(modalOpen||studyOpen||extraOpen){setTimeout(pumpAchQueue,1600);return}
  achShowing=true;const a=achQueue.shift();
- say("🏆 Conquista desbloqueada: "+a.icon+" "+a.name+" — "+a.desc,4600);
+ say("🏆 "+a.icon+" "+a.name,2600);
  try{sfx(659,1318,.5,"triangle",.16)}catch(e){}
- setTimeout(()=>{achShowing=false;pumpAchQueue()},4800)}
+ setTimeout(()=>{achShowing=false;pumpAchQueue()},2800)}
 function checkAch(){const before=state.ach.length;inferAch(state);
  if(state.ach.length>before){const news=state.ach.slice(before);
   state.ach=state.ach.slice(0,before);news.forEach(unlockAch)}updateExtraUI()}
@@ -805,7 +822,7 @@ const clampN=(v,d,a,b)=>clamp(fin(v,d),a,b);
 const clampI=(v,d,a,b)=>Math.round(clampN(v,d,a,b));
 function cleanHeroName(v){const t=String(v??"").replace(/[<>&"']/g,"").replace(/\s+/g," ").trim().slice(0,16);return t||"Arthur"}
 let paused=false,bagOpen=false,lastPhysRegion=0,transitionT=0;
-function defaultState(){return{version:4,heroName:"Arthur",px:240,py:1294,started:false,region:0,stage:0,frags:0,xp:0,coins:0,level:1,life:100,maxLife:100,potions:2,sword:1,armor:0,boots:0,energy:100,powerSel:0,relics:[],done:[],bossDown:false,minibossDown:[false,false,false],finished:false,challenge:null,study:[],studyKnown:[],ach:[],stats:{kills:0,powers:0},daily:{last:'',streak:0,best:0,total:0},muted:false,bigText:false,vibrate:true,srs:{},voice:{last:"",best:0,total:0,doneKey:""},ranking:[],playSec:0,fragBank:[0,0,0,0],runesOwned:[],runesEq:[],allies:[],respawn:{},shrineDay:{},caseIdx:0}}
+function defaultState(){return{version:4,heroName:"Arthur",px:240,py:1294,started:false,region:0,stage:0,frags:0,xp:0,coins:0,level:1,life:100,maxLife:100,potions:2,sword:1,armor:0,boots:0,energy:100,powerSel:0,relics:[],done:[],bossDown:false,minibossDown:[false,false,false],finished:false,challenge:null,study:[],studyKnown:[],ach:[],stats:{kills:0,powers:0},daily:{last:'',streak:0,best:0,total:0},muted:false,bigText:false,vibrate:true,srs:{},voice:{last:"",best:0,total:0,doneKey:""},ranking:[],playSec:0,fragBank:[0,0,0,0],runesOwned:[],runesEq:[],allies:[],respawn:{},shrineDay:{},caseIdx:0,fonoClass:"",classPts:0,classTree:{},vilaLevel:0,hubDay:"",eventDay:{},gearOwned:[],gearEq:{}}}
 function safeSpawn(r){r=clampI(r,0,0,3);return{x:regions[r].x0+240,y:roadY(regions[r].x0+240)}}
 function sanitizeState(raw){const d=defaultState();if(!raw||typeof raw!=="object"||Array.isArray(raw))return d;
  const o={...d};
@@ -828,7 +845,7 @@ function sanitizeState(raw){const d=defaultState();if(!raw||typeof raw!=="object
  o.runesOwned=[...new Set((Array.isArray(raw.runesOwned)?raw.runesOwned:[]).filter(x=>RUNE_IDS.includes(x)))];
  o.runesEq=[...new Set((Array.isArray(raw.runesEq)?raw.runesEq:[]).filter(x=>o.runesOwned.includes(x)))].slice(0,3);
  o.allies=[...new Set((Array.isArray(raw.allies)?raw.allies:[]).filter(x=>ALLY_IDS.includes(x)))];
- o.fragBank=[0,1,2,3].map(i=>clampI(Array.isArray(raw.fragBank)?raw.fragBank[i]:0,0,0,99999));
+ o.fragBank=[0,1,2,3].map(i=>clampI(Array.isArray(raw.fragBank)?raw.fragBank[i]:0,0,0,60)); /* teto 60/tipo: saneia contadores inflados antigos */
  o.respawn={};const rspIn=(raw.respawn&&typeof raw.respawn==="object"&&!Array.isArray(raw.respawn))?raw.respawn:{};
  for(const k of Object.keys(rspIn).slice(0,80)){const v=rspIn[k];
   if(typeof v==="number"&&isFinite(v)&&v>0)o.respawn[String(k).slice(0,40)]=clampN(v,0,0,4102444800000);
@@ -838,6 +855,19 @@ function sanitizeState(raw){const d=defaultState();if(!raw||typeof raw!=="object
  o.shrineDay={};const shIn=(raw.shrineDay&&typeof raw.shrineDay==="object")?raw.shrineDay:{};
  for(let i=0;i<4;i++)if(/^\d{4}-\d{2}-\d{2}$/.test(shIn[i]||""))o.shrineDay[i]=shIn[i];
  o.caseIdx=clampI(raw.caseIdx,0,0,99999);
+ o.fonoClass=["voz","audicao","linguagem","degluticao"].includes(raw.fonoClass)?raw.fonoClass:"";
+ o.classPts=clampI(raw.classPts,0,0,99);
+ o.classTree={};const ctIn=(raw.classTree&&typeof raw.classTree==="object")?raw.classTree:{};
+ for(const k of Object.keys(ctIn).slice(0,24))if(/^[a-z]+-[0-2]$/.test(k)&&ctIn[k]===true)o.classTree[k]=true;
+ o.vilaLevel=clampI(raw.vilaLevel,0,0,3);
+ o.hubDay=/^\d{4}-\d{2}-\d{2}$/.test(raw.hubDay||"")?raw.hubDay:"";
+ o.gearOwned=[...new Set((Array.isArray(raw.gearOwned)?raw.gearOwned:[]).filter(x=>/^[wshca][0-3]$/.test(x)))];
+ o.gearEq={};const geIn=(raw.gearEq&&typeof raw.gearEq==="object")?raw.gearEq:{};
+ for(const slot of["weapon","shield","helm","cape","armor"]){const gid=geIn[slot];
+  const slotKey={weapon:"w",shield:"s",helm:"h",cape:"c",armor:"a"}[slot];
+  if(o.gearOwned.includes(gid)&&gid[0]===slotKey)o.gearEq[slot]=gid}
+ o.eventDay={};const evIn=(raw.eventDay&&typeof raw.eventDay==="object")?raw.eventDay:{};
+ for(const k of Object.keys(evIn).slice(0,40))if(/^\d-\d$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(evIn[k]||""))o.eventDay[k]=evIn[k];
  o.energy=clampN(raw.energy,maxEnergyFor(o.level)+runeFx(o.runesEq).energy,0,maxEnergyFor(o.level)+runeFx(o.runesEq).energy);
  o.powerSel=clampI(raw.powerSel,0,0,6);
  o.minibossDown=[0,1,2].map(i=>Array.isArray(raw.minibossDown)&&raw.minibossDown[i]===true);
@@ -926,7 +956,7 @@ function resetProgress(){try{localStorage.removeItem("fonoquest-save")}catch(e){
  const keepName=state.heroName;hasSave=false;saveSummary="";applyState({...defaultState(),heroName:keepName});buildWorld();hud();refreshStartButtons();syncNameInputs()}
 function xpNeed(l){return 100+(l-1)*70}
 function maxEnergyFor(l){return Math.min(190,100+(l-1)*12)}
-function maxEnergy(){return maxEnergyFor(state.level)+runeFx().energy}
+function maxEnergy(){return maxEnergyFor(state.level)+runeFx().energy+(typeof gearFx==="function"?gearFx().energy:0)}
 function gainXp(n){state.xp+=n;const before=state.level;
  while(state.xp>=xpNeed(state.level)){state.xp-=xpNeed(state.level);state.level++;state.maxLife+=12;state.life=Math.min(state.maxLife,state.life+35);floater(player.x,player.y-70,"NÍVEL "+state.level+"!","#ffe69b",26);burst(player.x,player.y,"#ffe69b",26)}
  if(state.level>before){vibrateLight([30,30,30]);checkAch();state.energy=Math.min(maxEnergy(),state.energy+45);
@@ -944,16 +974,16 @@ function syncSummaries(){const ps=$("pauseSummary");
 function updateLifeBar(){const lf=$("lifefill");if(!lf)return;
  const pct=clamp(fin(state.life,0)/Math.max(1,fin(state.maxLife,100))*100,0,100);
  lf.style.width=pct+"%";lf.style.filter=pct<28?"brightness(1.5) saturate(1.6)":""}
-function hud(){state.coins=clampI(state.coins,0,0,9999);state.potions=clampI(state.potions,0,0,99);state.fragBank=(state.fragBank||[0,0,0,0]).map(v=>clampI(v,0,0,9999));state.life=clamp(fin(state.life,state.maxLife),0,fin(state.maxLife,100));$("life").textContent=Math.ceil(state.life)+"/"+state.maxLife;updateLifeBar();
+function hud(){state.coins=clampI(state.coins,0,0,9999);state.potions=clampI(state.potions,0,0,99);state.fragBank=(state.fragBank||[0,0,0,0]).map(v=>clampI(v,0,0,60));state.life=clamp(fin(state.life,state.maxLife),0,fin(state.maxLife,100));$("life").textContent=Math.ceil(state.life)+"/"+state.maxLife;updateLifeBar();
  const ah=$("allyHud");if(ah)ah.textContent=state.allies.map(id=>{const a=ALLIES.find(x=>x.id===id);return a?a.icon:""}).join("");
- $("level").textContent=state.level;$("coins").textContent=state.coins;$("potions").textContent=state.potions;
- $("frags").textContent=state.frags+"/"+regions[state.region].need+" · guardados "+fragTotal();
+ $("level").textContent=state.level;$("coins").textContent=state.coins.toLocaleString("pt-BR");$("potions").textContent=state.potions;
+ $("frags").textContent=state.frags+"/"+regions[state.region].need+" · guardados "+fragTotal().toLocaleString("pt-BR");
 $("xpfill").style.width=clamp(state.xp/xpNeed(state.level)*100,0,100)+"%";updatePowerUI();$("worldName").textContent=regions[state.region].name;
 updateStudyUI();updateExtraUI();const r=regions[state.region];$("questText").textContent=state.finished?"Reino restaurado! Explore livremente.":
  state.stage===0?"Fale com "+r.npcShort+" (✦) para aceitar a missão."+(state.frags>0?" Criaturas derrotadas já contam: 💠 "+state.frags+"/"+r.need+" "+r.frag+".":" Criaturas que você derrotar já contam 💠."):
  state.stage===1?"Derrote criaturas em qualquer lugar (estrada ou fora dela) e pegue os 💠 que caem — "+r.frag+": "+state.frags+"/"+r.need+".":
  state.stage===2?"Volte a "+r.npcShort+" para o desafio final da região.":
- state.stage===3?(state.region===3&&!state.bossDown?"Pegue a Coroa no altar e derrote O Silêncio na arena.":"Pegue a relíquia no altar e atravesse o portal."):
+ state.stage===3?(state.region===3&&!state.bossDown?"Pegue a Coroa no altar e derrote O Silêncio na arena.":(state.region<3&&!state.minibossDown[state.region]?"Derrote o guardião (mini-boss) da região para liberar a relíquia no altar.":"Pegue a relíquia no altar e atravesse o portal.")):
  "Atravesse o portal para a próxima região.";syncSummaries();try{updateBossBar()}catch(e){}}
 let narration=false;
 function speak(t){if(!("speechSynthesis" in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.97;speechSynthesis.speak(u)}catch(e){}}
@@ -1056,7 +1086,7 @@ function mkEnemy(kind,x,y,region,idx){let t=ETYPES[kind],sc=enemyScale(region);
 function burst(x,y,color,n=14,sp=130){for(let i=0;i<n;i++){let a=Math.random()*7,v=sp*(.3+Math.random());
  spawnP({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:.5+Math.random()*.5,color,r:2+Math.random()*3.5,kind:i%3?"spark":"glow",grav:260,drag:.985})}}
 function floater(x,y,text,color="#fff",size=18){floaters.push({x,y,text,color,size,t:0})}
-function drop(x,y,kind){if(drops.length>80)drops=drops.filter(d=>d.kind==="frag"&&!d.got);drops.push({x:x+(Math.random()-.5)*36,y:y+(Math.random()-.5)*30,kind,t:0,vx:(Math.random()-.5)*90,vy:-60-Math.random()*60})}
+function drop(x,y,kind,gearId){if(drops.length>80)drops=drops.filter(d=>d.kind==="frag"&&!d.got);drops.push({x:x+(Math.random()-.5)*36,y:y+(Math.random()-.5)*30,kind,gearId:gearId||null,t:0,vx:(Math.random()-.5)*90,vy:-60-Math.random()*60})}
 // ---------- poderes desbloqueáveis por nível ----------
 const POWERS=[
  {id:"dash",icon:"💨",name:"Eco Veloz",unlock:1,cost:20,cd:3.5,desc:"avanço rápido na direção do movimento"},
@@ -1141,7 +1171,7 @@ function castPower(){if(!state.started||uiFrozen())return false;
   sfx(392,784,.5,"sine",.17);sfx(1175,1568,.42,"triangle",.09);
   floater(player.x,player.y-76,"🛡 Escudo de Som","#ffe69b",20)}
  else if(p.id==="cura"){
-  const heal=Math.ceil(state.maxLife*.35*(1+runeFx().heal));
+  const heal=Math.ceil(state.maxLife*.35*(1+runeFx().heal)*(typeof treeHas==="function"&&state.fonoClass==="voz"&&treeHas(2)?1.2:1));
   state.life=Math.min(state.maxLife,state.life+heal);
   rings.push({x:player.x,y:player.y,r:20,maxR:95,t:0,life:.7,color:"#8fe3a8",width:8});
   burst(player.x,player.y,"#8fe3a8",30,130);
@@ -1156,7 +1186,7 @@ function castPower(){if(!state.started||uiFrozen())return false;
   burst(player.x,player.y-20,"#ffe69b",18,160);sfx(880,1760,.3,"triangle",.15);sfxNoise(.2,2000,5000,.1);
   floater(player.x,player.y-76,"🎯 Eco Preciso"+(best?"":" (sem alvo)"),"#ffe69b",20)}
  else if(p.id==="coro"){
-  const heal=Math.ceil(state.maxLife*.25*(1+runeFx().heal));
+  const heal=Math.ceil(state.maxLife*.25*(1+runeFx().heal)*(typeof treeHas==="function"&&state.fonoClass==="voz"&&treeHas(2)?1.2:1));
   state.life=Math.min(state.maxLife,state.life+heal);player.shieldT=Math.max(player.shieldT,2);
   for(const a of allyObjs)if(state.allies.includes(a.def.id))a.cd=Math.min(a.cd,.4);
   rings.push({x:player.x,y:player.y,r:24,maxR:230,t:0,life:.7,color:"#8fe3a8",width:10});
@@ -1252,7 +1282,7 @@ function stopTimer(){if(challengeTimer){clearInterval(challengeTimer);challengeT
 function timed(seconds,onTimeout){stopTimer();let left=seconds;const el=()=>$("timer");
  challengeTimer=setInterval(()=>{if(paused||bagOpen)return;left--;if(el())el().textContent="⏳ "+left+"s";if(left<=0){stopTimer();onTimeout()}},1000);
  return()=>{stopTimer();return left}}
-function failChallenge(title,msg,retry){failStreak++;const pen=failStreak<=1?0:failStreak===2?4:8;
+function failChallenge(title,msg,retry){failStreak++;const pen=failStreak<=2?0:3; /* menos punitivo: 2 erros grátis, depois só 3 */
  if(pen)state.life=Math.max(1,state.life-pen);hud();save();
  dialog(title,msg+(pen?" Você perdeu "+pen+" de vida.":" Sem perda de vida desta vez — respire e tente de novo."),
  [{label:"Tentar novamente (mesma sequência/desafio)",action:retry},{label:"Voltar ao mapa",action:closeModal}])}
@@ -1295,19 +1325,19 @@ function challengeRhythm(done,seqIn){ // audição — mesma sequência ao repet
  const freqs=[262,330,392,523,659],names=["Dó","Mi","Sol","Dó′","Mi′"];
  const seq=seqIn||state.challenge?.seq||Array.from({length:6},()=>Math.floor(Math.random()*freqs.length));
  state.challenge={region:state.region,quiz:true,seq:[...seq]};save();
- let input=[],replays=3,playing=false,errors=0,timers=[];
- dialog("Desafio da Escuta Ativa","Ouça a sequência de 6 tons e repita tocando nas notas. Tem 3 repetições, pode sair quando quiser e errar uma vez não custa vida.",
+ let input=[],replays=99,playing=false,errors=0,timers=[];
+ dialog("Desafio da Escuta Ativa","Ouça a sequência de 6 tons e repita tocando nas notas. Repetições ilimitadas, destaque visual lento, pode sair quando quiser e errar não custa vida nas duas primeiras vezes.",
   [{label:"↩ Sair do desafio",action:closeModal}],
   `<p><button class="action" id="playSeq">▶ Ouvir sequência</button></p><div class="pads">${names.map((n,i)=>`<button class="padBtn" data-i="${i}">${n}<br><small>${freqs[i]} Hz</small></button>`).join("")}</div><p id="seqInfo">Toque em “Ouvir sequência”.</p>`);
  const btns=[...document.querySelectorAll(".padBtn")];
  challengeCleanup=()=>{timers.forEach(clearTimeout);timers=[]};
  function play(free){if(playing)return;
-  if(!free&&replays<=0&&$("seqInfo").dataset.heard){$("seqInfo").textContent="Sem repetições restantes. Confie na sua memória auditiva — ou saia e volte depois.";return}
+  if(false){return}
   playing=true;if(!free)replays--;$("seqInfo").dataset.heard=1;input=[];
-  $("seqInfo").textContent="Ouvindo… (repetições restantes: "+Math.max(0,replays)+")";
-  seq.forEach((n,k)=>timers.push(setTimeout(()=>{tone(freqs[n]);btns[n].classList.add("flash");
-   setTimeout(()=>btns[n].classList.remove("flash"),340);
-   if(k===seq.length-1){playing=false;$("seqInfo").textContent="Sua vez: repita os 6 tons."}},k*620)))}
+  $("seqInfo").textContent="Ouvindo… (pode repetir quantas vezes quiser)";
+  seq.forEach((n,k)=>timers.push(setTimeout(()=>{tone(freqs[n],.45);btns[n].classList.add("flash");
+   setTimeout(()=>btns[n].classList.remove("flash"),620);
+   if(k===seq.length-1){playing=false;$("seqInfo").textContent="Sua vez: repita os 6 tons."}},k*900)))}
  $("playSeq").onclick=()=>play(false);
  btns.forEach(b=>b.onclick=()=>{if(playing||!$("seqInfo").dataset.heard)return;let i=+b.dataset.i;tone(freqs[i]);input.push(i);
   if(seq[input.length-1]!==i){errors++;
@@ -1385,16 +1415,16 @@ function talkShrine(sh){const today=localDateStr();
   [{label:"Responder o caso de hoje",action:()=>caseQuiz("🕯 Caso do santuário",1,score=>{
      if(score>=1){state.shrineDay[sh.region]=today;state.coins+=40;hud();save();
       dialog("✔ Caso resolvido!","+40 moedas e +30 XP. Volte amanhã (ou visite o santuário de outra região).",
-       [{label:"Receber",action:()=>{closeModal();gainXp(30)}}])}
+       [{label:"Receber",action:()=>{closeModal();gainXp(state.fonoClass==="audicao"&&treeHas(2)?35:30)}}])}
      else dialog("Não foi dessa vez.","Leia a explicação acima e tente de novo — o santuário continua aberto hoje.",
        [{label:"Tentar outro caso",action:()=>talkShrine(sh)},{label:"Voltar ao mapa",action:closeModal}])})},
    {label:"Agora não",action:closeModal}])}
 function nearestInteract(){let best=null,bd=178;for(const o of interactables()){let d=Math.hypot(player.x-o.x,player.y-o.y);if(d<bd){bd=d;best=o}}return best}
-function shop(){const items=[
- {label:"🧪 Poção de vida (+65) — 15 moedas",cost:15,can:()=>true,buy:()=>state.potions++},
- {label:"⚔ Espada melhor (+dano) — "+(70+state.sword*50)+" moedas",cost:70+state.sword*50,can:()=>state.sword<5,buy:()=>state.sword++},
- {label:"🛡 Armadura (+defesa) — "+(60+state.armor*50)+" moedas",cost:60+state.armor*50,can:()=>state.armor<5,buy:()=>state.armor++},
- {label:"👢 Botas rápidas — "+(70+state.boots*50)+" moedas",cost:70+state.boots*50,can:()=>state.boots<3,buy:()=>state.boots++}];
+function shop(){const disc=state.vilaLevel>=1?.85:1;const items=[
+ {label:"🧪 Poção de vida (+65) — 15 moedas",cost:Math.round(15*disc),can:()=>true,buy:()=>state.potions++},
+ {label:"⚔ Espada melhor (+dano) — "+(70+state.sword*50)+" moedas",cost:Math.round((70+state.sword*50)*disc),can:()=>state.sword<5,buy:()=>state.sword++},
+ {label:"🛡 Armadura (+defesa) — "+(60+state.armor*50)+" moedas",cost:Math.round((60+state.armor*50)*disc),can:()=>state.armor<5,buy:()=>state.armor++},
+ {label:"👢 Botas rápidas — "+(70+state.boots*50)+" moedas",cost:Math.round((70+state.boots*50)*disc),can:()=>state.boots<3,buy:()=>state.boots++}];
  dialog("Loja da Vila da Comunicação","Moedas: "+state.coins+" · Espada nv."+state.sword+" · Armadura nv."+state.armor+" · Botas nv."+state.boots,
   [...items.filter(i=>i.can()).map(i=>({label:i.label,action:()=>{if(state.coins<i.cost){say("Moedas insuficientes. Derrote criaturas na estrada!");closeModal();return}state.coins-=i.cost;i.buy();hud();save();say("Compra feita!");shop()}})),
    {label:"Sair da loja",action:closeModal}])}
@@ -1412,7 +1442,7 @@ function talkNpc(){const r=regions[state.region];
    {label:"🧪 Comprar poção (+65 ❤️) — 15 moedas",action:buyPotionFromNpc}]);return}
  if(state.stage===2){dialog(r.npc,"Fragmentos reunidos. Agora o desafio de verdade — e, para aquecer, duas perguntas avançadas.",
   [{label:state.challenge?.cases?"Continuar desafio (perguntas e casos já vencidos)":"Começar",action:()=>{
-    const go=()=>CHALLENGES[state.region](()=>{state.stage=3;hud();save();say("Desafio vencido! Pegue "+relicArt(state.region)+" no altar.")});
+    const go=()=>CHALLENGES[state.region](()=>{state.stage=3;hud();save();say(state.region<3&&!state.minibossDown[state.region]?"Desafio vencido! Agora derrote o guardião da região para liberar "+relicArt(state.region)+" no altar.":"Desafio vencido! Pegue "+relicArt(state.region)+" no altar.",5200)});
     const casos=()=>caseQuiz("Casos clínicos — "+r.name,2,score=>{
       if(score<2){failChallenge("Casos clínicos insuficientes","Você acertou "+score+"/2 casos. É preciso gabaritar — novos casos na próxima tentativa.",()=>{state.stage=2;talkNpc()});return}
       state.challenge={region:state.region,quiz:true,cases:true};save();go()});
@@ -1429,7 +1459,7 @@ function interact(){if(!state.started||uiFrozen())return;const o=nearestInteract
  else if(o.kind==="ally")talkAlly(o.ally);
  else if(o.kind==="shrine")talkShrine(o.shrine);
  else if(o.kind==="shop")shop();
- else if(o.kind==="altar"){state.relics.push(r.relic);state.stage=4;checkAch();gainXp(60);burst(o.x,o.y,r.accent,34,180);hud();save();say("💎 "+r.relic+" recuperada! Atravesse o portal no fim da estrada.");showArtCard(ART.relic[state.region],"💎 "+r.relic+" recuperada!",true,3600)}
+ else if(o.kind==="altar"){if(state.region<3&&!state.minibossDown[state.region]){say("🏅 O guardião da região protege a relíquia! Derrote o mini-boss (marcador laranja no mapa) e volte ao altar.",5200);return}state.relics.push(r.relic);state.stage=4;checkAch();gainXp(60);burst(o.x,o.y,r.accent,34,180);hud();save();say("💎 "+r.relic+" recuperada! Atravesse o portal no fim da estrada.");showArtCard(ART.relic[state.region],"💎 "+r.relic+" recuperada!",true,3600)}
  else if(o.kind==="portal"){
   if(state.stage<4){say("O portal está selado. Complete a missão de "+r.name+" primeiro.");return}
   if(state.region<3){state.region++;state.stage=0;state.frags=0;player.x=regions[state.region].x0+180;player.y=roadY(player.x);{const fs=findFreeSpotNear(player.x,player.y);player.x=fs.x;player.y=fs.y}lastPhysRegion=state.region;centerCam();combatGrace=Math.max(combatGrace,2.5);player.inv=Math.max(player.inv,1);player.vx=0;player.vy=0;
@@ -1439,27 +1469,27 @@ function interact(){if(!state.started||uiFrozen())return;const o=nearestInteract
   else finishGame()}}
 function finishGame(){const first=!state.finished;state.finished=true;checkAch();hud();save();if(first)addRanking(500+state.level*50+state.ach.length*20,"🏆 Reino restaurado");
  dialog("🏆 Você salvou o Reino da Comunicação!","Relíquias: "+state.relics.join(", ")+". Nível "+state.level+" · "+state.coins+" moedas. O reino volta a falar, ouvir e cantar — graças a um fonoaudiólogo em formação que não fugiu dos desafios.",
- [{label:"🎓 Ver meu certificado",action:()=>{closeModal();openCert()}},{label:"Explorar livremente",action:closeModal},{label:"Jogar novamente",action:()=>{Object.assign(state,{region:0,stage:0,frags:0,xp:0,coins:0,level:1,life:100,maxLife:100,potions:2,sword:1,armor:0,boots:0,relics:[],done:[],bossDown:false,finished:false,challenge:null,stats:{kills:0,powers:0},minibossDown:[false,false,false],powerSel:0,energy:100,fragBank:[0,0,0,0],runesOwned:[],runesEq:[],allies:[],respawn:{},shrineDay:{},caseIdx:0});allyObjs=[];
+ [{label:"🎓 Ver meu certificado",action:()=>{closeModal();openCert()}},{label:"Explorar livremente",action:closeModal},{label:"Jogar novamente",action:()=>{Object.assign(state,{region:0,stage:0,frags:0,xp:0,coins:0,level:1,life:100,maxLife:100,potions:2,sword:1,armor:0,boots:0,relics:[],done:[],bossDown:false,finished:false,challenge:null,stats:{kills:0,powers:0},minibossDown:[false,false,false],powerSel:0,energy:100,fragBank:[0,0,0,0],runesOwned:[],runesEq:[],allies:[],respawn:{},shrineDay:{},caseIdx:0,hubDay:"",eventDay:{},gearOwned:[],gearEq:{}});allyObjs=[];
    player.x=240;player.y=roadY(240);player.vx=0;player.vy=0;lastPhysRegion=0;powerCd=Array(POWERS.length).fill(0);
    buildWorld();centerCam();combatGrace=3;hud();save();closeModal()}}])}
 function usePotion(){if(!state.started||paused||studyOpen||extraOpen||voiceOpen||certOpen||bigMapOpen)return;if(state.potions<=0){say("Sem poções. Compre com o guardião da região (✦) ou na Loja da Vila — criaturas também soltam poções.");return}
- if(state.life>=state.maxLife){say("Vida cheia.");return}state.potions--;const _heal=Math.round(65*(1+runeFx().heal));state.life=Math.min(state.maxLife,state.life+_heal);burst(player.x,player.y,"#8fe3a8",18,90);floater(player.x,player.y-60,"+"+_heal+" ❤️","#8fe3a8",20);hud();save()}
+ if(state.life>=state.maxLife){say("Vida cheia.");return}state.potions--;const _heal=Math.round(65*(1+runeFx().heal)*(state.fonoClass==="degluticao"?1.3*(typeof treeHas==="function"&&treeHas(1)?1.15:1):1));state.life=Math.min(state.maxLife,state.life+_heal);burst(player.x,player.y,"#8fe3a8",18,90);floater(player.x,player.y-60,"+"+_heal+" ❤️","#8fe3a8",20);hud();save()}
 function attack(){if(!state.started||uiFrozen()||player.attackCd>0)return;player.attackT=.38;player.attackCd=.62;
  sfxNoise(.26,3200,420,.2);sfx(1180,300,.2,"triangle",.09); // whoosh forte do arco
  player.vx+=player.face*120; // avanço do golpe mesmo sem acertar
  for(let i=0;i<30;i++){const a=-1.45+i*.105;spawnP({x:player.x+player.face*Math.cos(a)*72,y:player.y-26+Math.sin(a)*72,vx:player.face*(230+Math.random()*130),vy:Math.sin(a)*140,life:.34,color:i%3?"#b7f5ff":"#ffffff",r:3.4,kind:"streak",drag:.87})}
  spawnP({x:player.x+player.face*78,y:player.y-24,vx:player.face*80,vy:0,life:.24,r:22,color:"rgba(183,245,255,.85)",kind:"glow",grow:80});
  rings.push({x:player.x+player.face*46,y:player.y-10,r:16,maxR:96,t:0,life:.3,color:"#b7f5ff",width:7});
- const reach=134,dmg=(17+state.sword*9+state.level*2)*(1+runeFx().dmg);
+ const reach=134,dmg=(17+state.sword*9+state.level*2+gearFx().dmg)*(1+runeFx().dmg);
  // golpe com ritmo: até 3 alvos mais próximos à frente, empurrão e atordoamento curto (sem spam)
  const targets=enemies.filter(e=>e.alive&&isOnScreen(e.x,e.y,60))
   .map(e=>({e,d:Math.hypot(e.x-player.x,e.y-player.y)}))
   .filter(o=>o.d<reach+o.e.r&&(o.e.x-player.x)*player.face>=-34)
   .sort((a,b)=>a.d-b.d).slice(0,3);
  for(const o of targets){hurtEnemy(o.e,dmg*(0.9+Math.random()*.3));o.e.hitStun=.38;o.e.windup=0}
- if(targets.length){shake=Math.max(shake,7);player.vx+=player.face*70;
+ if(targets.length){shake=Math.max(shake,7);player.vx+=player.face*70;floater(player.x+player.face*70,player.y-92,"⚔ ×"+targets.length,"#b7f5ff",17);
   sfxNoise(.18,1100,160,.2);sfx(150,60,.22,"sine",.18);vibrateLight(22)} // impacto com peso
- else sfx(300,180,.12,"triangle",.05)}
+ else{floater(player.x+player.face*66,player.y-80,"errou","#c9d6c9",14);sfx(300,180,.12,"triangle",.05)}}
 function bossLocked(){return !(state.bossDown||state.finished||(state.region===3&&state.stage>=3))}
 function hurtEnemy(e,dmg){if(!e||!e.alive)return;
  if(e.kind==="boss"&&bossLocked()){if(!hurtEnemy._lockMsg||time-hurtEnemy._lockMsg>3.5){hurtEnemy._lockMsg=time;
@@ -1482,7 +1512,7 @@ function hurtEnemy(e,dmg){if(!e||!e.alive)return;
    if(state.life<state.maxLife*.38&&e.kind!=="boss"&&e.kind!=="miniboss")drop(e.x+26,e.y,"potion");
    else if(Math.random()<(state.potions<3?.5:.3))drop(e.x,e.y,"potion");
    else if(Math.random()<.5)drop(e.x,e.y,"coin");
-   ensureQuestCreatures();
+   ensureQuestCreatures();try{maybeDropGear(e)}catch(_){}
   if(e.kind==="miniboss"){state.minibossDown[e.region]=true;state.potions+=1;
    drop(e.x,e.y,"potion");drop(e.x+30,e.y,"coin");
    showArtCard(ART.boss[e.name]||ART.boss["ECO MAIOR"],"🏆 "+e.name+" derrotado!",true,3400);say("🏆 Mini-boss "+e.name+" derrotado! +"+e.xp+" XP, +"+e.coins+" moedas e uma poção.",5200);
@@ -1511,7 +1541,7 @@ function hurtPlayer(dmg){if(uiFrozen()||dying||!state.started)return;
  if(player.shieldT>0){floater(player.x,player.y-70,"🛡 bloqueado","#ffe69b",18);
   burst(player.x,player.y,"#ffe69b",14,160);rings.push({x:player.x,y:player.y,r:52,maxR:84,t:0,life:.34,color:"#ffe69b",width:6});
   player.inv=Math.max(player.inv,.45);sfx(784,1175,.18,"sine",.12);sfxNoise(.12,1800,3200,.08);return}
- if(player.inv>0)return;let real=Math.max(1,dmg-fin(state.armor,0)*3-runeFx().def);
+ if(player.inv>0)return;let real=Math.max(1,dmg-fin(state.armor,0)*3-runeFx().def-gearFx().def-(state.fonoClass==="audicao"?3:0)-(typeof treeHas==="function"&&((state.fonoClass==="audicao"&&treeHas(0))||(state.fonoClass==="degluticao"&&treeHas(2)))?2:0));
  state.life=clamp(fin(state.life,state.maxLife)-real,0,fin(state.maxLife,100));
  player.inv=1.9;player.hurt=.3;shake=Math.max(fin(shake,0),6);vibrateLight(45);
  floater(player.x,player.y-64,"-"+Math.round(real),"#ff9d9d",19);burst(player.x,player.y,"#ff8f8f",10,120);hud();
@@ -1806,7 +1836,7 @@ function updateInner(now){if(!isFinite(now))now=performance.now();
  for(const r of rings){r.t+=dt;r.r=lerp(r.r,r.maxR,1-Math.pow(.001,dt))}
  rings=rings.filter(r=>r.t<r.life);
  for(const g of ghosts)g.t+=dt;ghosts=ghosts.filter(g=>g.t<.38);
- if(state.started&&!modalOpen){const _fx=runeFx();state.energy=Math.min(maxEnergy(),state.energy+(9+_fx.eregen)*dt);if(_fx.regen>0&&state.life>0)state.life=Math.min(state.maxLife,state.life+_fx.regen*dt);state.playSec=(state.playSec||0)+dt}
+ if(state.started&&!modalOpen){const _fx=runeFx();state.energy=Math.min(maxEnergy(),state.energy+(9+_fx.eregen+(typeof treeHas==="function"&&state.fonoClass==="voz"&&treeHas(1)?6:0)+(state.vilaLevel>=3?5:0))*dt);if(_fx.regen>0&&state.life>0)state.life=Math.min(state.maxLife,state.life+_fx.regen*dt);state.playSec=(state.playSec||0)+dt}
  powerUiT-=dt;if(powerUiT<=0){powerUiT=.12;updatePowerUI();updateBossBar();updateLifeBar();if(state.started&&!paused)ensureAmbient()}
  respawnT-=dt;if(respawnT<=0){respawnT=1;if(state.started&&!modalOpen){checkRespawns();ensureQuestCreatures()}}
  ambientChirp(dt);
@@ -1815,7 +1845,7 @@ function updateInner(now){if(!isFinite(now))now=performance.now();
  let dx=joyVec.x,dy=joyVec.y;
  if(keys.up)dy-=1;if(keys.down)dy+=1;if(keys.left)dx-=1;if(keys.right)dx+=1;
  let len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len;len=1}
- const run=keys.run?1.45:1,maxSp=(255+state.boots*22)*(1+runeFx().speed)*run;
+ const run=keys.run?1.45:1,maxSp=(255+state.boots*22)*(1+runeFx().speed+gearFx().speed)*run;
  player._intentX=dx*maxSp;player._intentY=dy*maxSp;
  const curSp=Math.hypot(player.vx,player.vy),dot=curSp>1&&len>.08?(player.vx*dx+player.vy*dy)/curSp:1;
  const accel=len<.08?2500:dot<-.25?2900:dot<.45?2300:(keys.run?2050:1750); // freia firme, vira sem patinar
@@ -1966,6 +1996,7 @@ function updateInner(now){if(!isFinite(now))now=performance.now();
       else if(state.frags>=r.need)say("💠 "+r.frag+" completos ("+state.frags+"/"+r.need+")! Fale com "+r.npcShort+" (✦) para o desafio.",5200);
       else say("💠 "+r.frag+": "+state.frags+"/"+r.need+" — faltam "+(r.need-state.frags)+". Qualquer criatura derrotada solta outro.",3400)}
      else{state.coins+=12;floater(player.x,player.y-66,"💠 guardado ("+fragTotal()+" no total) +12 🪙","#8fe3ff",17)}}
+   else if(d.kind==="gear"){pickupGear(d.gearId)}
    else if(d.kind==="potion"){state.potions++;floater(player.x,player.y-66,"+1 🧪 poção","#8fe3a8",18)}
    else{state.coins+=10;floater(player.x,player.y-66,"+10 🪙","#ffe69b",17)}
    burst(player.x,player.y,"#ffe69b",10,90);hud();save()}}
@@ -2004,9 +2035,9 @@ function updateAllies(dt){if(!state.started||uiFrozen())return;
  allyObjs.forEach((a,idx)=>{if(!state.allies.includes(a.def.id))return;
   const tx=player.x+offsets[idx%3][0]*(player.face>=0?1:-1),ty=player.y+offsets[idx%3][1];
   let d=Math.hypot(tx-a.x,ty-a.y);
-  if(d>560){a.x=tx;a.y=ty;d=0;burst(a.x,a.y,"#8fe3a8",12,110)}
+  if(d>420){a.x=tx;a.y=ty;d=0;burst(a.x,a.y,"#8fe3a8",12,110)}
   const beforeX=a.x,beforeY=a.y;
-  if(d>14){const sp=Math.min(360,120+d*2.2),ang=Math.atan2(ty-a.y,tx-a.x);
+  if(d>14){const sp=Math.min(540,170+d*3.2),ang=Math.atan2(ty-a.y,tx-a.x);
    a.x=clamp(a.x+Math.cos(ang)*sp*dt,50,WORLD.w-50);
    a.y=clamp(a.y+Math.sin(ang)*sp*dt,70,WORLD.h-60);
    if(Math.abs(Math.cos(ang))>.25)a.face=Math.cos(ang)>0?1:-1}
@@ -2021,17 +2052,17 @@ function updateAllies(dt){if(!state.started||uiFrozen())return;
   const near=enemies.filter(e=>e.alive&&isOnScreen(e.x,e.y,70))
    .sort((m,n)=>Math.hypot(m.x-player.x,m.y-player.y)-Math.hypot(n.x-player.x,n.y-player.y))[0];
   const nd=near?Math.hypot(near.x-player.x,near.y-player.y):1e9;
-  if(a.def.role==="heal"&&state.life<state.maxLife*.75&&state.life>0){
+  if(a.def.role==="heal"&&state.life<state.maxLife*.85&&state.life>0){
    const heal=Math.round((12+state.level*2.5)*(1+runeFx().heal/2));
-   state.life=Math.min(state.maxLife,state.life+heal);a.cd=9;
+   state.life=Math.min(state.maxLife,state.life+heal);a.cd=7.5;
    floater(player.x,player.y-78,a.def.icon+" +"+heal+" ❤️","#8fe3a8",19);
    burst(player.x,player.y,"#8fe3a8",20,130);sfx(659,1046,.4,"sine",.12);hud();save()}
   else if(a.def.role==="attack"&&near&&nd<430){
-   a.cd=2.8;const dmg=(10+state.level*3.2)*(1+runeFx().dmg/2);
+   a.cd=2.2;const dmg=(14+state.level*4)*(1+runeFx().dmg/2)*(1+(state.vilaLevel>=2?.35:0));
    projectiles.push({x:a.x+a.face*26,y:a.y-44,vx:a.face*360,vy:-30,dmg,t:0,color:"#8fe3ff",friendly:true,target:near});
    sfx(990,660,.18,"triangle",.08)}
-  else if(a.def.role==="guard"&&near&&nd<240&&(state.life<state.maxLife*.65||nd<150)){
-   a.cd=12;player.shieldT=Math.max(player.shieldT,1.9);
+  else if(a.def.role==="guard"&&near&&nd<280&&(state.life<state.maxLife*.75||nd<170)){
+   a.cd=10;player.shieldT=Math.max(player.shieldT,2.4);
    floater(player.x,player.y-78,a.def.icon+" Escudo da Vera","#ffe69b",19);
    rings.push({x:player.x,y:player.y,r:44,maxR:88,t:0,life:.5,color:"#ffe69b",width:7});
    sfx(523,784,.4,"sine",.13)}})}
@@ -2274,7 +2305,29 @@ function drawAltar(x,y,r,taken){groundShadow(x,y+50,190,{stretch:1.3});rr(x-72,y
 function limb(x,y,len,ang,w,color){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap="round";
  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.sin(ang)*len,y+Math.cos(ang)*len);ctx.stroke();
  return{x:x+Math.sin(ang)*len,y:y+Math.cos(ang)*len}}
+const BLOCKY_ATLAS=new Image();BLOCKY_ATLAS.decoding="async";BLOCKY_ATLAS.src="arte/heroi-blocky-atlas.webp";
+function drawBlockyHero(x,y,opt){if(!spriteReady(BLOCKY_ATLAS))return false;
+ const dir=opt.dir||"down",row=dir==="up"?1:dir==="left"?2:dir==="right"?3:0;
+ const ap=opt.attackT>0?clamp(1-opt.attackT/.38,0,1):-1;
+ const col=ap>=0?6+Math.min(3,Math.floor(ap*4)):(opt.moving?Math.floor(fin(opt.walk,0)/(Math.PI/3))%6:0);
+ const h=152*(opt.scale||1),w=h*190/250,footY=y+44;
+ const bob=opt.moving?Math.abs(Math.sin(fin(opt.walk,0)))*3:Math.sin(time*2.1)*1.2;
+ const lunge=ap>=0?Math.sin(ap*Math.PI)*34*(dir==="left"?-1:1):0;
+ groundShadow(x+lunge,footY+2,w*.82,{lift:0,contact:1});
+ try{drawGearOverlay(x,footY,h,w,dir,bob,lunge,"cape")}catch(_){}
+ ctx.save();ctx.globalAlpha=fin(opt.alpha,1);
+ ctx.drawImage(BLOCKY_ATLAS,col*190,row*250,190,250,x+lunge-w/2,footY-h-bob,w,h);
+ ctx.restore();
+ try{drawGearOverlay(x,footY,h,w,dir,bob,lunge,"front")}catch(_){}
+ if(ap>=0){ctx.save();ctx.translate(x+lunge,footY-h*.52);ctx.scale(dir==="left"?-1:1,1);
+  const a0=-2.2+ap*3.1;ctx.globalCompositeOperation="lighter";
+  for(let k=0;k<7;k++){ctx.globalAlpha=Math.max(.05,.85-k*.13);ctx.strokeStyle=k%3?"#ffe69b":"#ffffff";
+   ctx.lineWidth=13-k*1.5;ctx.lineCap="round";ctx.shadowColor="#ffd166";ctx.shadowBlur=k?10:20;
+   ctx.beginPath();ctx.arc(10,6,92-k*4,a0-k*.12,a0+.72-k*.12);ctx.stroke()}
+  ctx.restore()}
+ return true}
 function drawPerson(x,y,opt){const{outfit,cloak,face=1,walk=0,moving=false,attackT=0,hat=null,scale:s=1,skin="#e8b58a",hair="#30241c",sprite=null,height=132,phase=0,amp,speedNorm,faceCur,lean=0}=opt;
+ if(opt.chibi&&drawBlockyHero(x,y,{dir:opt.dir,walk,moving,attackT,scale:s,alpha:opt.alpha}))return;
  if(sprite&&spriteReady(sprite)){const ap=attackT>0?clamp(1-attackT/.38,0,1):-1;
   const lunge=ap>=0?Math.sin(ap*Math.PI)*46*face:0; // avanço forte do golpe
   drawSpriteAnim(sprite,x+lunge,y+42,height*s,{face,faceCur:fin(faceCur,face),walk,moving,amp:fin(amp,moving?1:0),speedNorm:fin(speedNorm,moving?.65:0),lean,phase,attackP:ap,legs:true,pants:cloak,boot:"#5d3a24",cape:cloak});
@@ -2437,9 +2490,12 @@ function drawEnemy(e){if(!e.alive||!inView(e.x,e.y,190))return;
   label(e.x,e.y-H-26,"🔒 Desafio da Dra. Vocalis primeiro","#e6d9ff")}
  if(e.hp<e.maxHp&&e.kind!=="boss"&&e.kind!=="miniboss"){let w=64;rr(e.x-w/2,e.y-H-16,w,9,5,"#00000099");
   rr(e.x-w/2+1.5,e.y-H-14.5,(w-3)*clamp(e.hp/e.maxHp,0,1),6,3,e.hp/e.maxHp>.35?"#7be382":"#ff8f8f")}}
+let _labelRects=[];
 function label(x,y,text,color="#fff2bf"){ctx.font="bold "+(state.bigText?23:20)+"px Georgia";ctx.textAlign="center";
  let w=ctx.measureText(text).width+26;
  const lx=clamp(x,cam.x-viewW/2+w/2+6,cam.x+viewW/2-w/2-6); // nunca cortado na borda da tela
+ for(let k=0;k<4;k++){const hit=_labelRects.some(r=>Math.abs(r.x-lx)<(r.w+w)/2&&Math.abs(r.y-y)<34);if(!hit)break;y-=36} // desempilha
+ _labelRects.push({x:lx,y,w});if(_labelRects.length>40)_labelRects.shift();
  rr(lx-w/2,y-19,w,31,15,"rgba(7,24,17,.82)");
  ctx.strokeStyle="#c9b77b";ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle=color;ctx.fillText(text,lx,y+3)}
 function safeDraw(fn){ctx.save();try{fn()}catch(e){drawFailures++;
@@ -2470,6 +2526,11 @@ function draw(){validateEntities();ensureSanePosition();
   ctx.shadowBlur=18;ctx.shadowColor=d.kind==="frag"?"#8fe3ff":d.kind==="potion"?"#8fe3a8":"#ffe69b";
   if(d.kind==="frag"){ctx.fillStyle="#8fe3ff";ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(12,0);ctx.lineTo(0,17);ctx.lineTo(-12,0);ctx.closePath();ctx.fill()}
   else if(d.kind==="potion"){rr(-9,-6,18,24,7,"#57b46a");rr(-4,-15,8,10,3,"#c8b578");ellipse(-3,4,4,6,"#c9ffd2")}
+  else if(d.kind==="gear"){const g=gearDef(d.gearId),rc=g?RARITIES[g.tier].color:"#ffe69b";
+   ctx.shadowColor=rc;ellipse(0,2,24,24,rc+"55");ctx.strokeStyle=rc;ctx.lineWidth=3;
+   ctx.beginPath();ctx.arc(0,2,24,0,7);ctx.stroke();
+   ctx.font="30px Georgia";ctx.textAlign="center";ctx.fillText(g?g.icon:"🎁",0,13);
+   if(g&&Math.hypot(player.x-d.x,player.y-d.y)<300)label(d.x,d.y-52,g.icon+" "+g.name+" ("+RARITIES[g.tier].name+")",rc)}
   else{ellipse(0,0,12,12,"#ffd166");ctx.fillStyle="#8c7540";ctx.font="bold 14px Georgia";ctx.textAlign="center";ctx.fillText("$",0,5)}
   ctx.restore()});
  // NPCs das 4 regiões (+ destaque "pode falar" no NPC da missão)
@@ -2526,7 +2587,7 @@ function draw(){validateEntities();ensureSanePosition();
   ctx.strokeStyle=r.color;ctx.lineWidth=clamp(fin(r.width,6),1,30);ctx.beginPath();
   ctx.ellipse(r.x,r.y,Math.max(1,r.r),Math.max(1,r.r*.72),0,0,7);ctx.stroke();ctx.restore()});
  for(const g of ghosts)safeDraw(()=>{ctx.save();ctx.globalAlpha=clamp(.34*(1-g.t/.38),0,1);
-  drawPerson(g.x,g.y,{outfit:"#8fe3ff",cloak:"#2e93b3",face:g.face,faceCur:g.face,walk:g.walk,moving:true,amp:.75,speedNorm:1.1,sprite:SPRITE_IMGS.heroi,height:136});ctx.restore()});
+  drawPerson(g.x,g.y,{chibi:true,dir:g.face<0?"left":"right",face:g.face,walk:g.walk,moving:true,alpha:.8,sprite:SPRITE_IMGS.heroi,height:136});ctx.restore()});
  safeDraw(drawAllies);
  safeDraw(drawClimate); // clima/luz por baixo do boneco
  safeDraw(drawParallaxForeground); // camada perto da câmera (bordas), boneco continua por cima
@@ -2537,7 +2598,7 @@ function draw(){validateEntities();ensureSanePosition();
   ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(player.x,player.y-8,58,70,0,0,7);ctx.fill();
   // destaque no CHÃO (anel achatado sob os pés), sem oval vertical ao redor do corpo
   if(player.inv>0)ctx.globalAlpha=.8; // invulnerável nunca fica quase invisível
-  drawPerson(player.x,player.y,{outfit:"#2e8f6e",cloak:"#a63d42",face:player.face,faceCur:player.faceCur,walk:player.walk,moving:player.moving,amp:player.walkAmp,speedNorm:player._speedNorm,lean:player._lean,attackT:player.attackT,sprite:SPRITE_IMGS.heroi,height:136});
+  drawPerson(player.x,player.y,{chibi:true,dir:player.dir||"down",outfit:"#2e8f6e",cloak:"#a63d42",face:player.face,faceCur:player.faceCur,walk:player.walk,moving:player.moving,amp:player.walkAmp,speedNorm:player._speedNorm,lean:player._lean,attackT:player.attackT,sprite:SPRITE_IMGS.heroi,height:136});
   ctx.globalAlpha=1;
   if(player.hurt>0){ctx.globalAlpha=clamp(player.hurt,0,1)*.6;ellipse(player.x,player.y-8,44,52,"#ff5d5d55");ctx.globalAlpha=1}});
  // marcador sempre visível: feixe de luz + anel duplo pulsante + seta com contorno
@@ -2546,10 +2607,10 @@ function draw(){validateEntities();ensureSanePosition();
   ctx.beginPath();ctx.ellipse(player.x,player.y+42,36*pu,13*pu,0,0,7);ctx.stroke();
   ctx.strokeStyle="#ffe69b";ctx.lineWidth=3.6;
   ctx.beginPath();ctx.ellipse(player.x,player.y+42,36*pu,13*pu,0,0,7);ctx.stroke();
-  ctx.fillStyle="#ffe69b";ctx.beginPath();let ay=player.y-154+Math.sin(time*5)*4;
+  ctx.fillStyle="#ffe69b";ctx.beginPath();let ay=player.y-168+Math.sin(time*5)*4;
   ctx.moveTo(player.x-11,ay);ctx.lineTo(player.x+11,ay);ctx.lineTo(player.x,ay+15);ctx.closePath();ctx.fill();
   ctx.strokeStyle="#5d430f";ctx.lineWidth=2.6;ctx.stroke();
-  label(player.x,player.y-116,state.heroName,"#ffffff")}});
+  label(player.x,player.y-132,state.heroName,"#ffffff")}});
  safeDraw(()=>{if(player.shieldT>0){ctx.save();ctx.globalAlpha=.5+Math.sin(time*7)*.14;
   let sg=ctx.createRadialGradient(player.x,player.y-10,20,player.x,player.y-10,86);
   sg.addColorStop(0,"rgba(255,230,155,.06)");sg.addColorStop(.8,"rgba(255,230,155,.22)");sg.addColorStop(1,"rgba(255,230,155,.55)");
@@ -2654,7 +2715,7 @@ function objectiveTarget(){const r=regions[state.region];
  if(state.stage===1){let best=null,bd=1e9;for(const e of enemies)if(e.alive&&e.region===state.region){
    let d=Math.hypot(e.x-player.x,e.y-player.y);if(d<bd){bd=d;best=e}}
   return best?{x:best.x,y:best.y,label:"Criatura"}:null}
- if(state.stage===3&&!state.relics.includes(r.relic))return{...altarPos(state.region),label:"Relíquia"};
+ if(state.stage===3&&!state.relics.includes(r.relic)){if(state.region<3&&!state.minibossDown[state.region]){const mb=enemies.find(e=>e.alive&&e.kind==="miniboss"&&e.region===state.region);if(mb)return{x:mb.x,y:mb.y,label:"Guardião"}}return{...altarPos(state.region),label:"Relíquia"}};
  return{...portalPos(state.region),label:"Portal"}}
 function drawObjectiveArrow(){if(!state.started||modalOpen||paused||bagOpen||studyOpen||extraOpen)return;const t=objectiveTarget();if(!t)return;
  let sx=sw/2+(t.x-cam.x)*scale,sy=sh/2+(t.y-cam.y)*scale;
@@ -2932,16 +2993,22 @@ function renderBag(){const r=regions[state.region];
     ?a.icon+" "+a.name+" ✔ acompanha você"
     :"✦ "+a.name+" — "+regions[a.region].name+" (responda 2 perguntas)").join("<br>")}</span></div>`+
   relicSlots+
-  `<div class="slot"><span class="ico">🪙</span><b>Moedas</b><span>${state.coins} moedas</span></div>`+
+  `<div class="slot"><span class="ico">🎓</span><b>Classe de Fono</b><span>${typeof className==="function"?className():"—"}<br>⭐ ${state.classPts} ponto(s) de árvore · 🏘 Vila nv.${state.vilaLevel}/3<br>Troque/evolua no Hub da Vila</span></div>`+
+  `<div class="slot"><span class="ico">🪙</span><b>Moedas</b><span>${state.coins.toLocaleString("pt-BR")} moedas</span></div>`+
   `<div class="slot"><span class="ico">🧪</span><b>Poções de vida</b><span>${state.potions} poção(ões) · +65 ❤️ cada</span>${state.potions>0&&state.life<state.maxLife?'<button id="bagPotion" type="button">Usar poção</button>':""}</div>`+
-  `<div class="slot"><span class="ico">⚔</span><b>Equipamentos</b><span>Espada nv.${state.sword} · Armadura nv.${state.armor}<br>Botas nv.${state.boots}</span></div>`+
+  `<div class="slot"><span class="ico">🎒</span><b>Equipamentos dropados (${state.gearOwned.length}/${GEAR.length})</b><span>${state.gearOwned.length?state.gearOwned.map(id=>{const g=gearDef(id),eq=state.gearEq[g.slot]===id;
+    return `<span style="color:${RARITIES[g.tier].color}">${g.icon} ${g.name} (${RARITIES[g.tier].name})</span> — ${GEAR_SLOTS[g.slot]} · ${Object.entries(g.fx).map(([k,v])=>"+"+v+" "+({dmg:"dano",def:"defesa",energy:"energia",speed:"velocidade"}[k]||k)).join(", ")}${eq?" ✔ equipado":""}`}).join("<br>")
+    :"Derrote criaturas: elas soltam espada, escudo, elmo, capa e armadura com raridade."}<br>Aparecem no boneco ao equipar.</span>${state.gearOwned.map(id=>{const g=gearDef(id);
+    return `<button class="runeBtn ${state.gearEq[g.slot]===id?"eq":""}" data-gear="${id}" type="button">${state.gearEq[g.slot]===id?"✔ Tirar":"Equipar"} ${g.icon} ${g.name}</button>`}).join("")}</div>`+
+  `<div class="slot"><span class="ico">⚔</span><b>Forja (loja/craft)</b><span>Espada nv.${state.sword} · Armadura nv.${state.armor}<br>Botas nv.${state.boots}</span></div>`+
   `<div class="slot"><span class="ico">🌊</span><b>Poderes</b><span>${powerTxt}</span></div>`+
   `<div class="slot"><span class="ico">🏆</span><b>Conquistas</b><span>${state.ach.length}/${ACHIEVEMENTS.length}${lastAch?"<br>Última: "+lastAch.icon+" "+lastAch.name:""}</span></div>`+
   `<div class="slot"><span class="ico">📚</span><b>Modo estudo</b><span>${state.study.length}/${STUDY_TERMS.length} termos · ✔ ${state.studyKnown.length} dominado(s)</span></div>`+
   `<div class="slot"><span class="ico">📅</span><b>Desafio do dia</b><span>${dailyInfo().done?"✔ feito hoje":"pendente hoje"} · sequência ${state.daily.streak} dia(s)<br>recorde ${state.daily.best} · total ${state.daily.total}</span></div>`+
   `<div class="slot"><span class="ico">🏅</span><b>Mini-bosses</b><span>${state.minibossDown.filter(Boolean).length}/3 vencidos<br>O Silêncio: ${state.bossDown?"derrotado ✔":"aguardando"}</span></div>`;
  const bp=$("bagPotion");if(bp)bp.onclick=()=>{usePotion();renderBag()};
- document.querySelectorAll("[data-rune]").forEach(b=>b.onclick=()=>{toggleRune(b.dataset.rune);renderBag()})}
+ document.querySelectorAll("[data-rune]").forEach(b=>b.onclick=()=>{toggleRune(b.dataset.rune);renderBag()});
+ document.querySelectorAll("[data-gear]").forEach(b=>b.onclick=()=>{equipGear(b.dataset.gear);renderBag()})}
 function openBag(){if(bagOpen||studyOpen||extraOpen||voiceOpen||certOpen||bigMapOpen)return false;
  if(modalOpen&&!paused)return false; // não abre por cima de diálogo/desafio
  freezeCombat();bagOpen=true;if(!paused)modalOpen=true;
@@ -3318,7 +3385,7 @@ function refreshStartButtons(){const info=$("saveInfo");
  $("resetBtn").style.display=hasSave?"":"none";
  $("newGameBtn").style.display=hasSave?"":"none";updateStudyUI();updateExtraUI();syncNameInputs();syncAccessUI()}
 function metaSnapshot(){return{heroName:state.heroName,study:[...state.study],studyKnown:[...state.studyKnown],
- ach:[...state.ach],daily:{...state.daily}}}
+ ach:[...state.ach],daily:{...state.daily},fonoClass:state.fonoClass,classPts:state.classPts,classTree:{...state.classTree},vilaLevel:state.vilaLevel}}
 let startLockT=0;
 function startGame(fresh){const nowMs=Date.now();if(nowMs-startLockT<700&&state.started)return;startLockT=nowMs;
  try{paused=false;bagOpen=false;voiceOpen=false;certOpen=false;bigMapOpen=false;studyOpen=false;extraOpen=false;
@@ -3348,6 +3415,284 @@ $("resetBtn").addEventListener("click",e=>{const b=e.currentTarget;
  else{b.dataset.confirm="1";b.textContent="⚠ Confirmar apagar progresso?";setTimeout(()=>{b.dataset.confirm="";b.textContent="🗑 Apagar progresso"},4000)}});
 addEventListener("keydown",e=>{
  if(!studyOpen&&!extraOpen&&$("start").style.display!=="none"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();startGame(false)}});
+// ---------- v13: hub vivo, classes de Fono, craft, eventos, fraquezas (inspirado, sem copiar) ----------
+const FONO_CLASSES=[
+ {id:"voz",icon:"🎤",name:"Voz",desc:"+15% de dano nos poderes de voz (Onda, Eco, Coro, Contra-Eco)",region:3,
+  tree:[["Eco Forte","+10% dano de poderes"],["Garganta de Cristal","+30 energia máx. (via recarga rápida)"],["Coro Maior","+20% de cura dos poderes"]]},
+ {id:"audicao",icon:"🎧",name:"Audição",desc:"−3 de dano sofrido e aliados recarregam mais rápido",region:1,
+  tree:[["Ouvido Treinado","−2 de dano sofrido"],["Escuta Seletiva","aliados −25% recarga"],["Audiometria Viva","+15% XP de casos clínicos"]]},
+ {id:"linguagem",icon:"📚",name:"Linguagem",desc:"+15% de XP em tudo",region:0,
+  tree:[["Vocabulário Rico","+10% XP"],["Consciência Fonológica","casos clínicos +20 moedas"],["Narrativa Fluente","+10% dano básico"]]},
+ {id:"degluticao",icon:"🥣",name:"Deglutição",desc:"poções curam +30% e descanso do hub é completo",region:2,
+  tree:[["Via Aérea Protegida","+20 vida máx. ao escolher"],["Mastigação Eficiente","poções +15% extra"],["Deglutição Segura","−2 de dano sofrido"]]}];
+const CLASS_IDS=FONO_CLASSES.map(c=>c.id);
+function classDef(){return FONO_CLASSES.find(c=>c.id===state.fonoClass)||null}
+function className(){const c=classDef();return c?c.icon+" "+c.name:"nenhuma (escolha no Hub da Vila)"}
+function treeHas(i){return !!(state.fonoClass&&state.classTree[state.fonoClass+"-"+i])}
+let lastPowerId="",lastPowerT=-99;
+const WEAK_POWER=["onda","eco","contraeco","coro"]; // fraqueza temática por região (mini-boss/boss)
+const WEAK_NAME={onda:"🌊 Onda de Voz",eco:"🎯 Eco Preciso",contraeco:"💥 Contra-Eco",coro:"🎶 Coro Restaurador"};
+function spendFrags(n){if(fragTotal()<n)return false;let left=n;
+ const order=[0,1,2,3].sort((a,b)=>(state.fragBank[b]||0)-(state.fragBank[a]||0));
+ for(const i of order){const take=Math.min(left,state.fragBank[i]||0);state.fragBank[i]-=take;left-=take;if(!left)break}
+ return left===0}
+function chooseClassDialog(change){const opts=FONO_CLASSES.map(c=>({label:c.icon+" "+c.name+" — "+c.desc,action:()=>{
+   if(change&&state.fonoClass&&state.fonoClass!==c.id){if(state.coins<100){say("Trocar de classe custa 100 moedas.");closeModal();return}state.coins-=100}
+   state.fonoClass=c.id;if(c.id==="degluticao"&&treeHas(0))state.maxLife=Math.min(460,state.maxLife+20);
+   hud();save();dialog(c.icon+" Classe "+c.name+"!",c.desc+".\nÁrvore: "+c.tree.map((t,i)=>(treeHas(i)?"✔ ":"○ ")+t[0]+" ("+t[1]+")").join(" · ")+"\nVocê tem "+state.classPts+" ponto(s) — gaste no Hub da Vila.",
+    [{label:"Evoluir árvore agora",action:classTreeDialog},{label:"Vamos jogar!",action:closeModal}])}}));
+ opts.push({label:"Decidir depois (Hub da Vila)",action:closeModal});
+ dialog("🎓 Escolha sua classe de Fono","Cada classe muda seu estilo e tem árvore própria (1 ponto por nível). Dá para trocar depois no Hub da Vila por 100 moedas.",opts)}
+function classTreeDialog(){const c=classDef();if(!c){chooseClassDialog(false);return}
+ const opts=c.tree.map((t,i)=>{const has=treeHas(i),prev=i===0||treeHas(i-1);
+  return{label:(has?"✔ ":prev?"⭐ ":"🔒 ")+t[0]+" — "+t[1]+(has?"":prev?" (1 ponto)":" (desbloqueie o anterior)"),action:()=>{
+   if(has||!prev){classTreeDialog();return}
+   if(state.classPts<1){say("Sem pontos de árvore. Suba de nível para ganhar +1.");classTreeDialog();return}
+   state.classPts--;state.classTree[c.id+"-"+i]=true;
+   if(c.id==="degluticao"&&i===0)state.maxLife=Math.min(460,state.maxLife+20);
+   hud();save();say("⭐ "+t[0]+" desbloqueado!");classTreeDialog()}}});
+ opts.push({label:"↩ Voltar ao Hub",action:hubDialog},{label:"Fechar",action:closeModal});
+ dialog(c.icon+" Árvore de "+c.name,"Pontos disponíveis: "+state.classPts+" (ganhe +1 a cada nível). Bônus da classe: "+c.desc,opts)}
+function craftDialog(){const total=fragTotal();
+ const items=[
+  {label:"🧪 Poção de vida — 3 💠",cost:3,can:()=>true,buy:()=>state.potions++},
+  {label:"⚔ Forjar espada melhor — 12 💠",cost:12,can:()=>state.sword<5,buy:()=>state.sword++},
+  {label:"🛡 Forjar armadura melhor — 10 💠",cost:10,can:()=>state.armor<5,buy:()=>state.armor++},
+  {label:"👢 Forjar botas melhores — 8 💠",cost:8,can:()=>state.boots<3,buy:()=>state.boots++},
+  {label:"🏘 Melhorar a Vila nv."+(state.vilaLevel+1)+" — "+[15,25,40][state.vilaLevel]+" 💠",cost:[15,25,40][state.vilaLevel],
+   can:()=>state.vilaLevel<3,buy:()=>{state.vilaLevel++;say("🏘 Vila melhorada para o nível "+state.vilaLevel+"! "+["","Descanso do hub cura mais e loja com desconto.","Aliados batem +35% mais forte.","+10% XP e fonte de energia no hub."][state.vilaLevel],5200)}}];
+ dialog("🔨 Oficina do Hub — craft com fragmentos","Fragmentos guardados: "+total+" 💠 (teto 60 por tipo). Espada nv."+state.sword+" · Armadura nv."+state.armor+" · Botas nv."+state.boots+" · Vila nv."+state.vilaLevel+"/3",
+  [...items.filter(i=>i.can()).map(i=>({label:i.label,action:()=>{
+     if(!spendFrags(i.cost)){say("Fragmentos insuficientes ("+fragTotal()+"/"+i.cost+" 💠). Derrote criaturas e faça eventos das trilhas.");craftDialog();return}
+     i.buy();hud();save();say("🔨 Craft pronto! Restam "+fragTotal()+" 💠.");craftDialog()}})),
+   {label:"↩ Voltar ao Hub",action:hubDialog},{label:"Fechar",action:closeModal}])}
+function hubMood(){const r=state.relics.length,al=state.allies.length;
+ if(state.finished)return"🎉 A vila inteira canta: o Reino voltou a se comunicar graças a você!";
+ if(r>=3)return"🌟 Moradores comentam suas relíquias ("+r+"/4) — falta pouco para calar O Silêncio.";
+ if(al>=2)return"🤝 "+state.allies.map(id=>ALLIES.find(a=>a.id===id)?.name.split(",")[0]).join(" e ")+" tomam chá na praça e falam de você.";
+ if(state.vilaLevel>=1)return"🏮 As lanternas novas da Vila nv."+state.vilaLevel+" deixam a praça acolhedora.";
+ if(r>=1)return"💎 Crianças desenham "+relicArt(0)+" na parede da biblioteca.";
+ return"🏮 A praça cheira a chá de ervas. Moradores treinam sílabas e esperam um herói da comunicação."}
+const HUB_POS={x:4650,y:0};HUB_POS.y=roadY(4650)-270;
+function hubDialog(){const today=localDateStr(),rested=state.hubDay===today;
+ dialog("🏘 Hub da Vila da Comunicação",hubMood()+"\nClasse: "+className()+" · ⭐ "+state.classPts+" ponto(s) · 💠 "+fragTotal()+" fragmentos · 🪙 "+state.coins.toLocaleString("pt-BR"),
+  [{label:"🛒 Loja da Vila",action:shop},
+   {label:"🔨 Oficina (craft com 💠)",action:craftDialog},
+   {label:"🎓 Classe e árvore de Fono",action:()=>state.fonoClass?classTreeDialog():chooseClassDialog(false)},
+   {label:"🔄 Trocar de classe (100 🪙)",action:()=>chooseClassDialog(true)},
+   {label:"📚 Estudar na biblioteca",action:()=>{closeModal();openStudy()}},
+   {label:"📅 Missões do dia e conquistas",action:()=>{closeModal();openExtra()}},
+   {label:"🤝 Aliados ("+state.allies.length+"/"+ALLIES.length+")",action:()=>{
+      dialog("🤝 Seus aliados",ALLIES.map(a=>state.allies.includes(a.id)?a.icon+" "+a.name+" ✔ acompanha você":"✦ "+a.name+" — recrute em "+regions[a.region].name+" respondendo 2 perguntas").join("\n"),
+       [{label:"↩ Voltar ao Hub",action:hubDialog},{label:"Fechar",action:closeModal}])}},
+   {label:rested?"🛏 Já descansou hoje (volte amanhã)":"🛏 Descansar na taverna (cura + recompensa do dia)",action:()=>{
+      if(rested){hubDialog();return}
+      state.hubDay=today;const full=state.fonoClass==="degluticao"||state.vilaLevel>=1;
+      state.life=full?state.maxLife:Math.min(state.maxLife,state.life+Math.ceil(state.maxLife*.6));
+      state.energy=maxEnergy();state.coins+=30;state.fragBank[2]=Math.min(60,(state.fragBank[2]||0)+1);
+      hud();save();dialog("🛏 Descanso merecido","Vida e energia restauradas, +30 moedas e +1 💠 da vila. Sessão curta, recompensa garantida — volte amanhã.",
+       [{label:"Obrigado, Vila!",action:closeModal}])}},
+   {label:"Fechar",action:closeModal}])}
+// tabuleiro de eventos risco-recompensa nas trilhas (3 casas/região, renovam por dia)
+const EVENT_KINDS=[{id:"caso",icon:"🩺",name:"Caso clínico"},{id:"tesouro",icon:"🎁",name:"Baú misterioso"},{id:"monstro",icon:"👹",name:"Emboscada"}];
+function eventTiles(region){const daySeed=[...localDateStr()].reduce((a,c)=>a+c.charCodeAt(0),0);
+ return[0,1,2].map(i=>{const x=regions[region].x0+700+i*420;
+  return{region,idx:i,x,y:clamp(roadY(x)+(i%2?430:-430),160,WORLD.h-160),
+   kind:EVENT_KINDS[(daySeed+region+i)%3],key:region+"-"+i}})}
+function eventDone(t){return state.eventDay[t.key]===localDateStr()}
+function talkEvent(t){if(eventDone(t)){say(t.kind.icon+" Casa já resolvida hoje. Amanhã o tabuleiro muda!",3600);return}
+ const done=()=>{state.eventDay[t.key]=localDateStr();hud();save()};
+ if(t.kind.id==="caso"){dialog("🩺 Casa do tabuleiro — caso clínico","Risco baixo, recompensa boa: acerte o caso e ganhe +45 moedas, +35 XP e +2 💠. Errar não custa vida.",
+   [{label:"Responder o caso",action:()=>caseQuiz("🩺 Caso da trilha",1,score=>{
+      if(score>=1){done();state.coins+=45+(state.fonoClass==="linguagem"&&treeHas(1)?20:0);
+       state.fragBank[t.region]=Math.min(60,(state.fragBank[t.region]||0)+2);hud();save();
+       dialog("✔ Caso resolvido!","+45 moedas, +35 XP e +2 💠 guardados.",[{label:"Receber",action:()=>{closeModal();gainXp(state.fonoClass==="audicao"&&treeHas(2)?40:35)}}])}
+      else dialog("Não foi dessa vez.","A casa continua aberta hoje — leia a explicação e tente outro caso.",
+       [{label:"Tentar outro caso",action:()=>talkEvent(t)},{label:"Voltar",action:closeModal}])})},
+    {label:"Passar reto",action:closeModal}]);return}
+ if(t.kind.id==="tesouro"){dialog("🎁 Casa do tabuleiro — baú misterioso","Risco e recompensa: 70% de tesouro (moedas + 💠 + poção), 30% de armadilha de ruído (dano leve e uma criatura aparece).",
+   [{label:"Abrir o baú 🎲",action:()=>{done();
+      if(Math.random()<.7){const c=60+Math.floor(Math.random()*70);state.coins+=c;state.potions++;
+       state.fragBank[t.region]=Math.min(60,(state.fragBank[t.region]||0)+3);hud();save();
+       dialog("🎉 Tesouro!","+"+c+" moedas, +1 poção e +3 💠 guardados.",[{label:"Guardar tudo",action:closeModal}])}
+      else{const e=mkEnemy("slime",player.x+190,player.y,t.region,900+Math.floor(Math.random()*90));e.hp=e.maxHp=Math.round(e.maxHp*1.6);e.dmg=Math.round(e.dmg*1.3);e._noRespawn=true;enemies.push(e);
+       hurtPlayer(6);hud();save();closeModal();say("💥 Armadilha de ruído! Uma criatura saltou do baú — derrote-a!",4200)}}},
+    {label:"Não arriscar",action:closeModal}]);return}
+ dialog("👹 Casa do tabuleiro — emboscada","Risco alto, recompensa alta: enfrente uma criatura elite. Ao derrotá-la: +90 moedas, +60 XP e +3 💠.",
+  [{label:"Enfrentar a elite ⚔",action:()=>{done();
+     const kinds=["golem","mage","bat"];const e=mkEnemy(kinds[t.region%3],player.x+230,player.y-40,t.region,900+Math.floor(Math.random()*90));
+     e.hp=e.maxHp=Math.round(e.maxHp*2.2);e.dmg=Math.round(e.dmg*1.35);e.xp+=60;e.coins+=90;e._eventReward=t.region;e._noRespawn=true;enemies.push(e);
+     closeModal();say("👹 Elite da trilha à vista! Derrote-a para pegar a recompensa.",4600)}},
+   {label:"Recuar",action:closeModal}])}
+// ---- wraps (ligações de função são mutáveis; chamadas internas enxergam a nova versão) ----
+const _interactables=interactables;
+interactables=function(){const list=_interactables();const phys=regionAtX(player.x);
+ if(phys===2)list.push({kind:"hub",x:HUB_POS.x,y:HUB_POS.y,label:"Hub",name:"Hub da Vila"});
+ for(const t of eventTiles(phys))if(!eventDone(t))list.push({kind:"event",x:t.x,y:t.y,label:t.kind.name,name:"Casa do tabuleiro",tile:t});
+ return list};
+const _interact=interact;
+interact=function(){if(!state.started||uiFrozen())return;const o=nearestInteract();
+ if(o&&o.kind==="hub"){hubDialog();return}
+ if(o&&o.kind==="event"){talkEvent(o.tile);return}
+ _interact()};
+const _castPower=castPower;
+castPower=function(){const p=POWERS[state.powerSel];const ok=_castPower();
+ if(ok){lastPowerId=p.id;lastPowerT=time;
+  if(state.fonoClass==="audicao"&&treeHas(1))for(const a of allyObjs)a.cd*=.75}
+ return ok};
+const _hurtEnemy=hurtEnemy;
+hurtEnemy=function(e,dmg){if(e&&e.alive&&(e.kind==="miniboss"||e.kind==="boss")){
+   const weak=WEAK_POWER[e.region];
+   if(lastPowerId===weak&&time-lastPowerT<7){dmg*=1.6;
+    floater(e.x,e.y-e.r-52,"🎯 FRAQUEZA! "+WEAK_NAME[weak],"#8fe3ff",20)}
+   else if(lastPowerId&&time-lastPowerT<7)dmg*=.88;
+   if(!e._weakHint){e._weakHint=true;
+    say("🎯 "+e.name+" é fraco a "+WEAK_NAME[weak]+" — troque de poder (⟳/C) e acerte com ele para +60% de dano!",5600)}}
+  if(e&&e.alive&&state.fonoClass==="voz"&&lastPowerId&&time-lastPowerT<7)dmg*=1.15;
+  if(e&&e.alive&&state.fonoClass==="voz"&&treeHas(0)&&lastPowerId&&time-lastPowerT<7)dmg*=1.10;
+  if(e&&e.alive&&state.fonoClass==="linguagem"&&treeHas(2)&&!lastPowerId)dmg*=1.10;
+  const wasAlive=e&&e.alive;_hurtEnemy(e,dmg);if(wasAlive&&e&&!e.alive&&e._noRespawn){delete state.respawn[e.slot];e.respawnAt=0}
+  if(wasAlive&&e&&!e.alive&&e._eventReward!==undefined){const r=e._eventReward;e._eventReward=undefined;
+   state.fragBank[r]=Math.min(60,(state.fragBank[r]||0)+3);hud();save();
+   say("👹 Elite derrotada! Recompensa do tabuleiro: +3 💠 guardados (moedas e XP já caíram).",5200)}};
+const _gainXp=gainXp;
+gainXp=function(n){if(state.fonoClass==="linguagem")n=Math.round(n*1.15);
+ if(state.fonoClass==="linguagem"&&treeHas(0))n=Math.round(n*1.10);
+ if(state.vilaLevel>=3)n=Math.round(n*1.10);
+ const before=state.level;_gainXp(n);
+ if(state.level>before){state.classPts+=(state.level-before);save();
+  say("🎓 +"+(state.level-before)+" ponto(s) de árvore de classe! Evolua no Hub da Vila.",4200)}};
+const _startGame=startGame;
+startGame=function(fresh){_startGame(fresh);
+ if(state.started&&!state.fonoClass)setTimeout(()=>{if(state.started&&!modalOpen&&!state.fonoClass)chooseClassDialog(false)},900)};
+const _draw=draw;
+draw=function(){_labelRects=[];_draw();
+ try{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.translate(sw/2,sh/2);ctx.scale(scale,scale);ctx.translate(-cam.x,-cam.y);
+  const phys=regionAtX(player.x);
+  if(phys===2&&inView(HUB_POS.x,HUB_POS.y,320)){groundShadow(HUB_POS.x,HUB_POS.y+52,300,{stretch:1.4});
+   ellipse(HUB_POS.x,HUB_POS.y+30,150,44,"rgba(255,213,128,.35)");
+   rr(HUB_POS.x-86,HUB_POS.y-58,172,86,14,"#6e4f2c");ctx.fillStyle="#a63d42";
+   ctx.beginPath();ctx.moveTo(HUB_POS.x-102,HUB_POS.y-54);ctx.lineTo(HUB_POS.x,HUB_POS.y-118);ctx.lineTo(HUB_POS.x+102,HUB_POS.y-54);ctx.closePath();ctx.fill();
+   rr(HUB_POS.x-62,HUB_POS.y-34,124,34,8,"#f0e1ae");ctx.fillStyle="#4a3420";ctx.font="bold 20px Georgia";ctx.textAlign="center";
+   ctx.fillText("🏘 HUB DA VILA",HUB_POS.x,HUB_POS.y-11);
+   for(let k=-2;k<3;k++)ellipse(HUB_POS.x+k*58,HUB_POS.y-92+Math.sin(time*3+k)*4,7,10,k%2?"#ffb59d":"#ffe69b");
+   if(Math.hypot(player.x-HUB_POS.x,player.y-HUB_POS.y)<380)label(HUB_POS.x,HUB_POS.y-140,"✦ Hub: loja · craft · classe · descanso","#ffe69b")}
+  for(const t of eventTiles(phys)){if(!inView(t.x,t.y,220))continue;const done=eventDone(t);
+   ctx.save();ctx.translate(t.x,t.y);ctx.rotate(Math.PI/4);
+   rr(-44,-44,88,88,14,done?"rgba(90,90,80,.55)":"rgba(11,46,53,.88)");
+   ctx.strokeStyle=done?"#8a8a7a":"#ffe69b";ctx.lineWidth=3;ctx.stroke();ctx.restore();
+   ctx.font="34px Georgia";ctx.textAlign="center";ctx.fillText(done?"✔":t.kind.icon,t.x,t.y+12);
+   if(!done&&Math.hypot(player.x-t.x,player.y-t.y)<340)label(t.x,t.y-86,"🎲 "+t.kind.name+" — risco e recompensa","#b7f5ff")}
+  for(const e of enemies){if(!e.alive||(e.kind!=="miniboss"&&e.kind!=="boss")||!inView(e.x,e.y,240))continue;
+   if(Math.hypot(player.x-e.x,player.y-e.y)<560)
+    label(e.x,e.y-e.r-118,"🎯 fraco a "+WEAK_NAME[WEAK_POWER[e.region]],"#8fe3ff")}
+ }catch(_){}};
+// aviso de girar: some sozinho, toque dispensa, nunca cobre o HUD
+(function(){const el=$("rotateHint");if(!el)return;el.style.pointerEvents="auto";
+ const hide=()=>el.classList.add("hide");
+ el.addEventListener("pointerdown",hide);
+ setTimeout(hide,7000);
+ addEventListener("orientationchange",()=>{el.classList.remove("hide");setTimeout(hide,5000)})})();
+// cooldown visível do botão Lutar
+setInterval(()=>{const b=$("attackBtn");if(!b)return;
+ b.classList.toggle("cd",player.attackCd>0);
+ b.style.opacity=player.attackCd>0?String(1-player.attackCd/.62*.45):"1"},90);
+
+// ---------- equipamentos dropáveis equipáveis (raridade + visual no herói) ----------
+const RARITIES=[{id:"comum",name:"Comum",color:"#c9d6c9"},{id:"raro",name:"Raro",color:"#4db8ff"},
+ {id:"epico",name:"Épico",color:"#c77dff"},{id:"lendario",name:"Lendário",color:"#ffd166"}];
+const GEAR_SLOTS={weapon:"Espada",shield:"Escudo",helm:"Elmo",cape:"Capa",armor:"Armadura"};
+const GEAR=[
+ {id:"w0",slot:"weapon",tier:0,icon:"🗡",name:"Espada de Treino",fx:{dmg:3}},
+ {id:"w1",slot:"weapon",tier:1,icon:"⚔",name:"Lâmina do Fonema",fx:{dmg:7}},
+ {id:"w2",slot:"weapon",tier:2,icon:"🗡",name:"Espada da Ressonância",fx:{dmg:12,energy:15}},
+ {id:"w3",slot:"weapon",tier:3,icon:"👑",name:"Lâmina do Reino Falante",fx:{dmg:19,energy:30}},
+ {id:"s0",slot:"shield",tier:0,icon:"🛡",name:"Escudo de Madeira",fx:{def:2}},
+ {id:"s1",slot:"shield",tier:1,icon:"🛡",name:"Escudo da Escuta",fx:{def:4}},
+ {id:"s2",slot:"shield",tier:2,icon:"🔰",name:"Égide do Eco",fx:{def:7,energy:15}},
+ {id:"s3",slot:"shield",tier:3,icon:"🌟",name:"Muralha do Silêncio Quebrado",fx:{def:11,energy:25}},
+ {id:"h0",slot:"helm",tier:0,icon:"🧢",name:"Chapéu do Aprendiz",fx:{energy:10}},
+ {id:"h1",slot:"helm",tier:1,icon:"🎧",name:"Elmo da Audição",fx:{def:2,energy:18}},
+ {id:"h2",slot:"helm",tier:2,icon:"⛑",name:"Elmo do Maestro",fx:{def:4,energy:30}},
+ {id:"h3",slot:"helm",tier:3,icon:"👑",name:"Coroa Menor da Voz",fx:{def:6,energy:45,dmg:5}},
+ {id:"c0",slot:"cape",tier:0,icon:"🧣",name:"Capa Simples",fx:{speed:.04}},
+ {id:"c1",slot:"cape",tier:1,icon:"🦸",name:"Capa da Vila",fx:{speed:.07,def:1}},
+ {id:"c2",slot:"cape",tier:2,icon:"🌌",name:"Manto das Marés Sonoras",fx:{speed:.10,energy:20}},
+ {id:"c3",slot:"cape",tier:3,icon:"🔥",name:"Manto do Amanhecer Falante",fx:{speed:.14,def:3,dmg:6}},
+ {id:"a0",slot:"armor",tier:0,icon:"🥋",name:"Colete de Couro",fx:{def:2}},
+ {id:"a1",slot:"armor",tier:1,icon:"🦺",name:"Armadura da Sí­laba",fx:{def:5}},
+ {id:"a2",slot:"armor",tier:2,icon:"🛡",name:"Peitoral da Deglutição Segura",fx:{def:8}},
+ {id:"a3",slot:"armor",tier:3,icon:"💎",name:"Armadura de Cristal da Linguagem",fx:{def:12,dmg:5}}];
+const GEAR_IDS=GEAR.map(g=>g.id);
+function gearDef(id){return GEAR.find(g=>g.id===id)||null}
+function gearFx(){const out={dmg:0,def:0,energy:0,speed:0};
+ for(const slot in state.gearEq||{}){const g=gearDef(state.gearEq[slot]);if(!g)continue;
+  for(const k in out)out[k]+=fin(g.fx[k],0)}return out}
+function equipGear(id){const g=gearDef(id);if(!g||!state.gearOwned.includes(id))return false;
+ if(state.gearEq[g.slot]===id)delete state.gearEq[g.slot];else state.gearEq[g.slot]=id;
+ state.energy=clamp(state.energy,0,maxEnergy());hud();save();if(bagOpen)renderBag();return true}
+function rollGear(e){let tier;
+ if(e.kind==="boss")tier=3;
+ else if(e.kind==="miniboss")tier=Math.random()<.35?2:1;
+ else{const r=Math.random();tier=r<.62?0:r<.88?1:r<.98?2:3}
+ const pool=GEAR.filter(g=>g.tier===tier);
+ return pool[Math.floor(Math.random()*pool.length)]}
+function maybeDropGear(e){const chance=e.kind==="boss"||e.kind==="miniboss"?1:.12;
+ if(Math.random()<chance){const g=rollGear(e);drop(e.x+34,e.y-10,"gear",g.id)}}
+function pickupGear(id){const g=gearDef(id);if(!g)return;
+ const rar=RARITIES[g.tier];
+ if(state.gearOwned.includes(id)){const c=25+g.tier*35;state.coins+=c;
+  floater(player.x,player.y-84,g.icon+" repetido → +"+c+" 🪙",rar.color,17);
+  say(g.icon+" "+g.name+" ("+rar.name+") repetido — convertido em "+c+" moedas.",4200)}
+ else{state.gearOwned.push(id);
+  const cur=gearDef(state.gearEq[g.slot]);
+  const auto=!cur||g.tier>cur.tier;if(auto)state.gearEq[g.slot]=id;
+  floater(player.x,player.y-84,g.icon+" "+rar.name+"!",rar.color,21);
+  burst(player.x,player.y,rar.color,30,190);sfx(659,1318,.5,"triangle",.17);
+  say(g.icon+" Equipamento "+rar.name+": "+g.name+" ("+GEAR_SLOTS[g.slot]+")"+(auto?" — equipado automaticamente! Aparece no seu boneco.":" — guardado na mochila 🎒 para equipar."),5600)}
+ hud();save()}
+// camadas visuais sobre o herói blocky (desenhadas, alinhadas por direção)
+function drawGearOverlay(x,footY,h,w,dir,bob,lunge,layer){const eq=state.gearEq||{};
+ const cx=x+lunge,headY=footY-h*.88-bob,chestY=footY-h*.54-bob;
+ const side=dir==="left"?-1:dir==="right"?1:0;
+ const cape=gearDef(eq.cape);
+ if(cape&&layer==="cape"){ctx.save();ctx.globalAlpha=.92;ctx.fillStyle=RARITIES[cape.tier].color;
+  const sway=Math.sin(time*5)*4,back=dir==="up"?0:-side*10;
+  ctx.beginPath();ctx.moveTo(cx-26+back,chestY-26);
+  ctx.quadraticCurveTo(cx-40+back+sway,footY-52,cx-30+back+sway,footY-6);
+  ctx.quadraticCurveTo(cx,footY-20,cx+30+back-sway,footY-6);
+  ctx.quadraticCurveTo(cx+40+back-sway,footY-52,cx+26+back,chestY-26);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(255,230,155,.8)";ctx.lineWidth=2.4;ctx.stroke();ctx.restore()}
+ if(layer==="cape")return;
+ const armor=gearDef(eq.armor);
+ if(armor&&dir!=="up"){ctx.save();ctx.fillStyle=RARITIES[armor.tier].color;ctx.globalAlpha=.88;
+  rr(cx-24+side*6,chestY-20,48,42,12,RARITIES[armor.tier].color);
+  ctx.fillStyle="rgba(255,255,255,.75)";ctx.beginPath();
+  ctx.moveTo(cx+side*6,chestY-12);ctx.lineTo(cx+side*6+9,chestY+2);ctx.lineTo(cx+side*6,chestY+16);
+  ctx.lineTo(cx+side*6-9,chestY+2);ctx.closePath();ctx.fill();ctx.restore()}
+ const helm=gearDef(eq.helm);
+ if(helm){ctx.save();const c=RARITIES[helm.tier].color;
+  ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx+side*4,headY-16,34,22,0,Math.PI,0);ctx.fill();
+  rr(cx-36+side*4,headY-20,72,11,5,c);
+  ctx.fillStyle="#ffe69b";ctx.beginPath();ctx.arc(cx+side*4,headY-34,6,0,7);ctx.fill();
+  if(helm.tier>=2){ctx.fillStyle=c;for(const dx of[-24,0,24]){
+   ctx.beginPath();ctx.moveTo(cx+dx-7+side*4,headY-30);ctx.lineTo(cx+dx+side*4,headY-52);ctx.lineTo(cx+dx+7+side*4,headY-30);ctx.closePath();ctx.fill()}}
+  ctx.restore()}
+ const shield=gearDef(eq.shield);
+ if(shield&&dir!=="up"){ctx.save();const sx=cx+(side?side*40:-42),sy=chestY+12;
+  ctx.fillStyle=RARITIES[shield.tier].color;ctx.strokeStyle="#ffe69b";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(sx-20,sy-26);ctx.lineTo(sx+20,sy-26);ctx.lineTo(sx+20,sy+8);
+  ctx.quadraticCurveTo(sx+20,sy+30,sx,sy+40);ctx.quadraticCurveTo(sx-20,sy+30,sx-20,sy+8);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.85)";ctx.font="bold 19px Georgia";ctx.textAlign="center";
+  ctx.fillText("✦",sx,sy+8);ctx.restore()}
+ const weapon=gearDef(eq.weapon);
+ if(weapon&&weapon.tier>=1){ctx.save();ctx.globalCompositeOperation="lighter";
+  ctx.globalAlpha=.35+Math.sin(time*6)*.14;ctx.fillStyle=RARITIES[weapon.tier].color;
+  ctx.beginPath();ctx.ellipse(cx+(side?side*46:40),chestY+26,26,10,side?side*.7:.7,0,7);ctx.fill();
+  ctx.restore()}}
+
 // hooks para teste automatizado (inofensivos)
 window.__fonoquest={state,player,cam,regions,keys,joyVec,get enemies(){return enemies},get drops(){return drops},get trees(){return trees},get houses(){return houses},resolveCollisions,isFreeSpot,findFreeSpotNear,rescueToRoad,trunkCollider,POWERS,castPower,cyclePower,updatePowerUI,updateBossBar,enemyScale,mkEnemy,startSpecial,executeSpecial,BOSS_ARENA,get powerCd(){return powerCd},get bossActive(){return bossActive},get rings(){return rings},get view(){return{viewW,viewH,scale,sw,sh,portrait}},get hasSave(){return hasSave},attack,interact,usePotion,buildWorld,CHALLENGES,resize,clampCam,objectiveTarget,closeModal,openStudy,closeStudy,unlockStudy,STUDY_TERMS,get studyOpen(){return studyOpen},get modalOpen(){return modalOpen},save,restore,sanitizeState,startGame,resetProgress,ensureSanePosition,draw,updateInner,validateEntities,recoverVisibility,watchdog,dieRespawn,hurtPlayer,nearestInteract,metaSnapshot,get drawFailures(){return drawFailures},roadY,camBounds,npcPos,altarPos,portalPos,safeSpawn,talkNpc,ACHIEVEMENTS,unlockAch,checkAch,dailyInfo,startDaily,completeDaily,openExtra,closeExtra,regionProgress,overallProgress,localDateStr,get extraOpen(){return extraOpen},openPause,closePause,togglePause,openBag,closeBag,renderBag,goHome,manualSave,setHeroName,cleanHeroName,
  get paused(){return paused},get bagOpen(){return bagOpen},get lastPhysRegion(){return lastPhysRegion},
@@ -3359,7 +3704,7 @@ window.__fonoquest={state,player,cam,regions,keys,joyVec,get enemies(){return en
  WORLD,REGION_W,regionAtX,RUNES,ALLIES,POIS,SHRINES,CASE_BANK,RESPAWN_MS,
  runePos,allyHome,shrinePos,poiPos,runeFx,toggleRune,collectRune,fragTotal,
  checkRespawns,updateAllies,talkAlly,talkShrine,caseQuiz,askQuestions,nextCases,
- get allyObjs(){return allyObjs},syncAllies,updateLifeBar,drawExpansionWorld,drawAllies,get voiceOpen(){return voiceOpen},get certOpen(){return certOpen},get voiceTarget(){return voiceTarget},uiFrozen,bossLocked,centerCam,playerScreen,isOnScreen,syncSummaries,relicArt,get camOffY(){return camOffY}};
+ get allyObjs(){return allyObjs},FONO_CLASSES,className,gainXp,hud,hubDialog,craftDialog,chooseClassDialog,classTreeDialog,eventTiles,talkEvent,spendFrags,WEAK_POWER,GEAR,RARITIES,gearFx,equipGear,pickupGear,rollGear,drawBlockyHero,syncAllies,updateLifeBar,drawExpansionWorld,drawAllies,get voiceOpen(){return voiceOpen},get certOpen(){return certOpen},get voiceTarget(){return voiceTarget},uiFrozen,bossLocked,centerCam,playerScreen,isOnScreen,syncSummaries,relicArt,get camOffY(){return camOffY}};
 booted=true;try{restore();lastPhysRegion=regionAtX(player.x);buildWorld();{const fs=findFreeSpotNear(player.x,player.y);player.x=fs.x;player.y=fs.y}lastGood={x:player.x,y:player.y};resize();centerCam();hud();refreshStartButtons()}catch(e){try{const meta=metaSnapshot();applyState({...defaultState(),...meta});buildWorld();hud();refreshStartButtons()}catch(_){}}
  try{$("play").focus()}catch(e){}
  addEventListener("load",()=>{resize();clampCam(true)});
