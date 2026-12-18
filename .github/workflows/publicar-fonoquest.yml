@@ -1,0 +1,49 @@
+name: Publicar FonoQuest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "fonoquest-godot-campeao-web.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair o ZIP web na raiz
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/fonoquest-web
+          mkdir -p /tmp/fonoquest-web
+          unzip -o "fonoquest-godot-campeao-web.zip" -d /tmp/fonoquest-web
+          index_path="$(find /tmp/fonoquest-web -name index.html -print | sort | head -n 1)"
+          test -n "$index_path"
+          src_dir="$(dirname "$index_path")"
+          echo "Origem: $src_dir"
+          find "$src_dir" -maxdepth 2 -type f -print
+          rm -f index.*
+          cp -a "$src_dir"/. .
+          test -f index.html
+          rm -f "fonoquest-godot-campeao-web.zip"
+          rm -f .github/workflows/publicar-fonoquest.yml
+          ls -la
+      - name: Commitar na main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para publicar"
+            exit 0
+          fi
+          git commit -m "Publica FonoQuest campeao web na raiz"
+          git push
