@@ -1,0 +1,43 @@
+name: Publicar FonoQuest
+
+on:
+  push:
+    branches: [main]
+    paths: ['fonoquest-godot-mundo-iso-unificado-web.zip']
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair o ZIP web para a raiz
+        run: |
+          set -euo pipefail
+          ZIP='fonoquest-godot-mundo-iso-unificado-web.zip'
+          rm -rf /tmp/fonoquest-web
+          mkdir -p /tmp/fonoquest-web
+          unzip -q "$ZIP" -d /tmp/fonoquest-web
+          echo 'Conteudo do ZIP:'
+          find /tmp/fonoquest-web -maxdepth 3 -type f | sort
+          INDEX="$(find /tmp/fonoquest-web -name index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)"
+          test -n "$INDEX"
+          SRC="$(dirname "$INDEX")"
+          echo "Pasta do index.html: $SRC"
+          cp -a "$SRC"/. ./
+          touch .nojekyll
+          rm -f "$ZIP" .github/workflows/publicar-fonoquest.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          test -f index.html
+          ls -la
+      - name: Publicar na main
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Publicar FonoQuest mundo iso (web)'
+          git push
