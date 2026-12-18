@@ -315,14 +315,80 @@ body.bigText #pauseBtn,body.bigText #bagBtn{font-size:18px}
  #dialog{width:96vw;padding:18px 16px}
  #dialog h2{font-size:23px;overflow-wrap:break-word}
 }
+
+/* ===== v12 HUD estilizada Fono + horizontal principal (protótipo aprovado) ===== */
+:root{--petrol:#0b2e35;--teal:#0f766e;--turq:#2ec4b6;--aqua:#8fe3d4;--gold:#f2c14e;--gold2:#ffe69b;--coral:#ffb59d}
+#hud{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:10px;align-items:flex-start}
+.panel{background:linear-gradient(150deg,rgba(11,46,53,.94),rgba(15,80,72,.88) 55%,rgba(6,28,24,.95)),repeating-linear-gradient(45deg,#ffffff08 0 6px,transparent 6px 12px);border:2px solid var(--gold);border-radius:18px;box-shadow:0 8px 24px #000b,inset 0 1px 0 #ffe69b88,inset 0 0 0 2px rgba(46,196,182,.35);backdrop-filter:blur(6px) saturate(1.2)}
+#stats{gap:10px;flex-wrap:nowrap;padding:7px 12px 7px 7px}
+.heroCrystal{position:relative;width:58px;height:58px;flex:none;border-radius:50% 50% 50% 12px;transform:rotate(-4deg);background:radial-gradient(circle at 35% 25%,#eafffb,#8fe3d4 38%,#2ec4b6 68%,#0f766e);border:3px solid var(--gold);box-shadow:0 0 0 3px rgba(11,46,53,.85),0 0 18px rgba(46,196,182,.75),inset 0 -8px 14px rgba(6,60,54,.55);overflow:hidden}
+.heroCrystal img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transform:rotate(4deg) scale(1.18);display:block}
+.heroCrystal::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 62%)}
+.barStack{display:flex;flex-direction:column;gap:4px;min-width:190px}
+.barRow{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1}
+.barRow .ico{width:20px;text-align:center;filter:drop-shadow(0 2px 3px #000)}
+#lifebar{flex:1;width:auto;height:17px;border:2px solid var(--gold2);border-radius:99px;background:rgba(3,18,15,.88) repeating-linear-gradient(90deg,transparent 0 9px,rgba(143,227,212,.28) 9px 11px);box-shadow:inset 0 2px 6px #000}
+#lifefill{height:100%;background:repeating-linear-gradient(90deg,#0f766e 0 7px,#2ec4b6 7px 10px,#8fe3d4 10px 13px,#2ec4b6 13px 16px);box-shadow:0 0 12px rgba(46,196,182,.9)}
+#enbar{flex:1;width:auto;height:12px;border:1.5px solid var(--gold);background:rgba(3,18,15,.88) repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,230,155,.25) 9px 11px)}
+#enfill{background:linear-gradient(90deg,#b97a12,var(--gold),#fff0b3);box-shadow:0 0 10px rgba(242,193,78,.9)}
+#xpbar{flex:1;width:auto;height:9px;border:1.5px solid var(--aqua);background:rgba(3,18,15,.85)}
+#xpfill{background:linear-gradient(90deg,var(--teal),var(--turq),var(--gold2))}
+.statChips{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.statChips span{background:rgba(3,24,20,.55);border:1px solid rgba(255,230,155,.55);border-radius:99px;padding:2px 9px;white-space:nowrap}
+#quest{max-width:34vw;border-radius:18px 18px 18px 6px}
+#quest b{color:var(--gold2);letter-spacing:.4px}
+#minimap{border:2px solid var(--gold);border-radius:14px 14px 14px 5px;box-shadow:0 8px 22px #000b,0 0 0 2px rgba(46,196,182,.4)}
+#rescueBtn,#studyBtn,#extraBtn,#pauseBtn,#bagBtn,#soundBtn,#textBtn{background:linear-gradient(150deg,rgba(11,46,53,.96),rgba(15,118,110,.9));border:2px solid var(--gold);color:#fff;box-shadow:0 6px 18px #000a,inset 0 1px 0 #ffe69b77}
+#studyBtn{border-radius:16px 16px 16px 5px}#extraBtn{border-radius:16px 16px 5px 16px}
+#topBtns{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+#controls{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+#joy{border:2.5px solid var(--gold);background:radial-gradient(circle,rgba(46,196,182,.28),rgba(11,46,53,.62) 68%);box-shadow:0 8px 24px #000a,inset 0 0 24px rgba(46,196,182,.35)}
+#joyKnob{background:radial-gradient(circle at 35% 28%,#fffbe8,var(--gold2) 45%,var(--gold) 75%,#b97a12);border:2.5px solid #8c6414;box-shadow:0 5px 14px #000a}
+.actionTouch{border:2.5px solid var(--gold);background:radial-gradient(circle at 35% 25%,rgba(143,227,212,.9),rgba(15,118,110,.94) 52%,rgba(11,46,53,.97));box-shadow:0 8px 22px #000b,inset 0 2px 0 #ffffff66}
+#attackBtn{background:radial-gradient(circle at 35% 25%,#ffe9c9,var(--gold) 48%,#b97a12 82%)!important;color:#2b1d05}
+#powerBtn{border:2.5px solid var(--aqua);background:radial-gradient(circle at 35% 25%,rgba(183,245,255,.95),rgba(46,196,182,.9) 50%,rgba(11,46,53,.97));color:#06302b;box-shadow:0 8px 22px #000b,0 0 18px rgba(46,196,182,.55)}
+#powerWrap{bottom:calc(env(safe-area-inset-bottom,0px) + 122px)}
+#powerCycle{border:2px solid var(--gold);background:rgba(11,46,53,.94);color:var(--gold2)}
+#rotateHint{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:65;display:none;align-items:center;gap:8px;background:linear-gradient(150deg,rgba(11,46,53,.96),rgba(15,118,110,.94));border:2px solid var(--gold);border-radius:99px;padding:9px 16px;font:bold 14px Georgia;color:#fff;box-shadow:0 8px 24px #000b;pointer-events:none;text-align:center;max-width:94vw}
+#rotateHint .phone{display:inline-block;font-size:20px;animation:rotatePhone 1.8s ease-in-out infinite}
+@keyframes rotatePhone{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+@media(orientation:portrait){
+ #rotateHint{display:flex}
+ #hud{top:calc(env(safe-area-inset-top,0px) + 58px)}
+ .heroCrystal{width:46px;height:46px}.barStack{min-width:138px}.statChips{font-size:12px}
+ #quest{max-width:100%}
+ #controls{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+ #topBtns{top:calc(env(safe-area-inset-top,0px) + 214px)}
+ #powerWrap{bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
+}
+@media(orientation:landscape){
+ #rotateHint{display:none!important}
+ #hud{left:12px;right:12px}
+ #quest{max-width:30vw}
+ #minimap{top:calc(env(safe-area-inset-top,0px) + 86px)}
+ #rescueBtn{top:calc(env(safe-area-inset-top,0px) + 86px)}
+ #studyBtn{top:calc(env(safe-area-inset-top,0px) + 132px)}
+ #extraBtn{top:calc(env(safe-area-inset-top,0px) + 182px)}
+ #message{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 92px)}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .heroCrystal{width:48px;height:48px}.barStack{min-width:170px;gap:3px}
+ #lifebar{height:14px}.panel{padding:6px 10px 6px 6px}
+ #joy{width:112px;height:112px}.actionTouch{width:72px;height:72px}
+ #powerBtn{width:68px;height:68px}#powerWrap{bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
+ #topBtns{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+ #pauseBtn,#bagBtn{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#rotateHint .phone{animation:none}}
 </style></head><body>
 <canvas id="game"></canvas>
-<div id="hud"><div class="panel" id="stats"><span>❤️ <b id="life">100</b></span><span id="lifebar" title="Barra de vida"><span id="lifefill" style="display:block"></span></span><span id="allyHud" title="Aliados recrutados"></span><span>⭐ Nv. <b id="level">1</b></span><span id="xpbar"><span id="xpfill" style="display:block"></span></span><span>🪙 <b id="coins">0</b></span><span>🧪 <b id="potions">1</b></span><span>⚡ <b id="energy">100</b></span><span id="enbar"><span id="enfill" style="display:block"></span></span><span>💠 <b id="frags">0</b></span></div>
+<div id="rotateHint" role="status"><span class="phone">📱</span><span>Gire o celular — o FonoQuest fica melhor na horizontal ↔</span></div>
+<div id="hud"><div class="panel" id="stats"><span class="heroCrystal" title="Herói da Comunicação"><img src="arte/sprite-heroi.webp" alt="" decoding="async"></span><span class="barStack"><span class="barRow"><span class="ico">〰️</span><span id="lifebar" title="Vida — onda sonora"><span id="lifefill" style="display:block"></span></span><b id="life">100</b></span><span class="barRow"><span class="ico">⚡</span><span id="enbar" title="Energia"><span id="enfill" style="display:block"></span></span><b id="energy">100</b></span><span class="barRow"><span class="ico">⭐</span><span id="xpbar" title="Experiência"><span id="xpfill" style="display:block"></span></span><span>Nv. <b id="level">1</b></span></span></span><span class="statChips"><span>🪙 <b id="coins">0</b> · 🧪 <b id="potions">1</b></span><span>💠 <b id="frags">0</b> <span id="allyHud" title="Aliados recrutados"></span></span></span></div>
 <div class="panel" id="quest"><b id="worldName">Floresta da Linguagem</b><br><span id="questText">Fale com Lia.</span></div></div>
 <canvas id="minimap" width="336" height="112" title="Toque para abrir o mapa grande (tecla M)"></canvas>
 <button id="rescueBtn" type="button" title="Voltar para a estrada (tecla R)">⌂ Estrada</button>
-<button id="extraBtn" type="button" title="Desafio do dia, conquistas e progresso (tecla G)">📅 Dia <span id="extraCount">🏆 0</span><span class="dot" id="dailyDot" style="display:none"></span></button>
-<button id="studyBtn" type="button" title="Modo estudo: revisar os termos aprendidos (tecla L)">📚 Estudo <span id="studyCount">0/14</span></button>
+<button id="extraBtn" type="button" title="Desafio do dia, conquistas e progresso (tecla G)">🗓️ Dia <span id="extraCount">🏆 0</span><span class="dot" id="dailyDot" style="display:none"></span></button>
+<button id="studyBtn" type="button" title="Modo estudo: revisar os termos aprendidos (tecla L)">📖 Estudo <span id="studyCount">0/14</span></button>
 <div id="topBtns"><button id="soundBtn" type="button" title="Som ambiente e efeitos: ligar/desligar">🔊</button><button id="textBtn" type="button" title="Texto maior (acessibilidade)">A+</button><button id="pauseBtn" type="button" title="Pausar o jogo (tecla P ou Esc)">⏸ Pausa</button><button id="bagBtn" type="button" title="Mochila: suas coletas (tecla I)">🎒 Mochila</button></div>
 <div id="message"></div>
 <div id="pauseMenu"><div id="pauseBox"><h2>⏸ Jogo pausado</h2><p id="pauseSummary"></p>
@@ -404,7 +470,7 @@ body.bigText #pauseBtn,body.bigText #bagBtn{font-size:18px}
 </div>
 <p id="installHint" style="font-size:13px;opacity:.95;margin:8px 0 0"></p>
 <p><button class="action" id="listenBtn" type="button">🔊 Ouvir as instruções</button></p>
-<p class="small">Joystick ou WASD/setas · ✦ interagir · ⚔ lutar · F poder · Q poção · P pausa · I mochila · em pé ou deitado</p></div></div>
+<p class="small">📱 Gire para horizontal · Joystick ou WASD/setas · ✦ interagir · ⚔ lutar · F poder · Q poção · P pausa · I mochila</p></div></div>
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
@@ -442,6 +508,7 @@ function playerScreen(){return{x:sw/2+(player.x-cam.x)*scale,y:sh/2+(player.y-ca
 function isOnScreen(x,y,m=30){const sx=sw/2+(x-cam.x)*scale,sy=sh/2+(y-cam.y)*scale;
  return sx>-m&&sx<sw+m&&sy>-m&&sy<sh+m}
 addEventListener("resize",resize);addEventListener("orientationchange",()=>setTimeout(resize,60));
+try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}catch(e){}
 if(window.visualViewport)visualViewport.addEventListener("resize",resize);resize();
 const regions=[
 {name:"Floresta da Linguagem",x0:0,x1:1900,sky:"#173d28",ground:"#2c6b3e",ground2:"#1d4d2c",npc:"Lia, Guardiã da Linguagem",npcShort:"Lia",relic:"Cristal da Linguagem",frag:"Fragmentos de Palavra",need:3,accent:"#2ec4b6",outfit:"#d9ad54",cloak:"#744b85",hat:"leaf"},
@@ -562,22 +629,24 @@ function drawSpriteAnim(im,x,footY,h,opt={}){if(!spriteReady(im))return false;
  const floatBob=floaty?Math.sin(time*2.4+phase)*floaty:0; // só quem flutua de propósito sobe inteiro
  const sqY=1-.026*support*squashAmp; // squash curto, ancorado nos pés, só no apoio
  const sqX=1+.017*support*squashAmp+(flap?Math.sin(time*17+phase)*.06:0);
- let faceCur=clamp(fin(opt.faceCur,face),-1,1);if(Math.abs(faceCur)<.18)faceCur=.18*(faceCur<0?-1:1); // flip suave sem sumir
+ let faceCur=clamp(fin(opt.faceCur,face),-1,1);if(Math.abs(faceCur)<.16)faceCur=.16*(faceCur<0?-1:1); // flip suave sem sumir
+ const turn=1-Math.abs(faceCur); // 0 de lado · ~0,84 no meio da virada (de frente p/ câmera)
+ const turnDir=faceCur<0?-1:1;
  ctx.save();ctx.globalAlpha=alpha;
- if(grounded)groundShadow(x,footY+2,w*.94,{lift:0,contact:1}); // sombra estável, colada sob os pés
+ if(grounded)groundShadow(x,footY+2,w*(.94+turn*.34),{lift:0,contact:1}); // sombra estável e mais larga no meio da virada
  else groundShadow(x,footY+10,w*.9,{lift:20+Math.abs(floatBob)+floaty,alpha:.82}); // sombra afastada de quem voa/flutua
  // pernas/pés procedurais articulados (sprite é imagem única): quadril sob o tronco,
  // joelho que dobra para a frente e pé que levanta na fase de balanço e planta no apoio.
  // Fase vem da distância real (walk), pés alternam e a sombra de contato não sai do chão.
  const legFeet=[];
  if(opt.legs&&grounded){
-  const hipY=footY-h*.30,hipDX=Math.max(9,w*.13);
+  const hipY=footY-h*.30,hipDX=Math.max(9,w*.13)*(1-turn*.45); // pernas se cruzam ao girar
   const stride=amp*(15+17*speedK),liftAmp=amp*(7+9*speedK);
   const pants=opt.pants||"#3d3348",boot=opt.boot||"#6e3a20";
   for(const side of[-1,1]){
    const ph=walk+(side<0?0:Math.PI);
    const swingX=Math.sin(ph)*stride;
-   const lift=Math.max(0,Math.cos(ph))*liftAmp; // balanço: pé no ar; apoio: pé plantado
+   const lift=Math.max(0,Math.cos(ph))*liftAmp+(side>0?turn*11:turn*3); // balanço + pé pivô levantando na virada
    const hipX=x+side*hipDX*.55;
    const footX=x+side*hipDX+faceCur*swingX;
    const footY2=footY-lift;
@@ -591,9 +660,16 @@ function drawSpriteAnim(im,x,footY,h,opt={}){if(!spriteReady(im))return false;
    legFeet.push({x:footX,y:footY2,boot,lift});
   }
  }
- ctx.translate(x,footY-floatBob);ctx.scale(faceCur*sqX,sqY);
+ if(grounded&&opt.cape){ctx.save();ctx.globalAlpha=alpha*(.55+turn*.4);ctx.fillStyle=opt.cape;
+  const sway=Math.sin(time*5.2+phase)*4-turnDir*turn*26,topY=footY-h*.78;
+  ctx.beginPath();ctx.moveTo(x-turnDir*w*.10,topY);
+  ctx.quadraticCurveTo(x-turnDir*(w*.42+turn*22)+sway,footY-h*.42,x-turnDir*(w*.30+turn*16)+sway*1.4,footY-h*.06);
+  ctx.quadraticCurveTo(x-turnDir*w*.05,footY-h*.16,x+turnDir*w*.08,footY-h*.30);
+  ctx.quadraticCurveTo(x+turnDir*w*.06,topY+h*.1,x-turnDir*w*.10,topY);ctx.closePath();ctx.fill();ctx.restore()}
+ ctx.translate(x,footY-floatBob);ctx.scale(faceCur*sqX,sqY*(1+turn*.035)); // cresce um fio de frente: volume, não papel
+ ctx.transform(1,0,-turn*.10,1,0,0); // leve cisalhamento: ombros giram antes do quadril
  ctx.rotate(amp*Math.sin(walk)*.016+lean*speedK+(attackP>=0?Math.sin(attackP*Math.PI)*.11:0)); // inclinação proporcional à velocidade
- if(flash>0&&ctx.filter!==undefined)try{ctx.filter="brightness("+(1+flash*1.6)+") saturate(1.3)"}catch(e){}
+ if(ctx.filter!==undefined&&(flash>0||turn>.04))try{ctx.filter="brightness("+((1-turn*.16)*(1+flash*1.6)).toFixed(3)+") saturate("+(1.3-turn*.25).toFixed(3)+")"}catch(e){} // lado que vira escurece: leitura 3D
  const N=16,sh=im.naturalHeight/N,dh=h/N;
  for(let i=0;i<N;i++){const t=i/(N-1); // 0 topo, 1 base/pés
   const profile=.16+.84*Math.pow(Math.sin(Math.PI*Math.pow(t,.82)),1.15); // pés ~0,16 · capa/braços ~1
@@ -601,6 +677,7 @@ function drawSpriteAnim(im,x,footY,h,opt={}){if(!spriteReady(im))return false;
   if(opt.legs&&t>.72)off+=amp*Math.sin(walk)*7*((t-.72)/.28); // base do sprite acompanha a passada
   off+=(1-amp)*Math.sin(time*2.1+phase-t*1.4)*1.05*profile; // respiração idle sem tirar os pés do chão
   if(attackP>=0)off+=Math.sin(attackP*Math.PI)*(9-7*t);
+  off+=turn*(0.5-t)*20; // torção do tronco na virada (local: + é a frente)
   const dy=grounded?-bobUpper*Math.pow(1-t,1.7)-(1-amp)*Math.max(0,Math.sin(time*2.1+phase))*.7*Math.pow(1-t,2):0; // base dy≈0
   ctx.drawImage(im,0,i*sh,im.naturalWidth,sh+1.5,-w/2+off,-h+i*dh+dy,w,dh+1.6)}
  try{ctx.filter="none"}catch(e){}
@@ -734,7 +811,7 @@ function sanitizeState(raw){const d=defaultState();if(!raw||typeof raw!=="object
  const o={...d};
  // migração do formato antigo (world/inventory)
  if(raw.version===undefined||raw.version<2){if(raw.world!==undefined||raw.inventory!==undefined){
-   o.region=clampI(raw.world,0,0,3);o.coins=clampI(raw.coins,0,0,999999);o.level=clampI(raw.level,1,1,30);
+   o.region=clampI(raw.world,0,0,3);o.coins=(typeof raw.coins==="number"&&raw.coins>9999)?999:clampI(raw.coins,0,0,9999);o.level=clampI(raw.level,1,1,30);
    o.xp=clampI(raw.xp,0,0,999999)+(o.level-1)*100;
    o.relics=(Array.isArray(raw.inventory)?raw.inventory:[]).map(k=>regions[clampI(String(k).replace("relic",""),-1,-1,3)]?.relic).filter(Boolean);
    o.heroName=cleanHeroName(raw.heroName);o.study=[];o.studyKnown=[];inferStudy(o);
@@ -742,7 +819,7 @@ function sanitizeState(raw){const d=defaultState();if(!raw||typeof raw!=="object
  o.heroName=cleanHeroName(raw.heroName);o.region=clampI(raw.region,0,0,3);o.stage=clampI(raw.stage,0,0,4);
  o.level=clampI(raw.level,1,1,30);o.maxLife=clampI(raw.maxLife,100+ (o.level-1)*12,100,460);
  o.life=clampN(raw.life,o.maxLife,1,o.maxLife);o.xp=clampI(raw.xp,0,0,999999);
- o.coins=clampI(raw.coins,0,0,999999);o.potions=clampI(raw.potions,2,0,99);
+ o.coins=(typeof raw.coins==="number"&&raw.coins>9999)?999:clampI(raw.coins,0,0,9999); /* moedas infladas do bug v10 (>9999) voltam a 999, progresso mantido */ o.potions=clampI(raw.potions,2,0,99);
  o.sword=clampI(raw.sword,1,1,5);o.armor=clampI(raw.armor,0,0,5);o.boots=clampI(raw.boots,0,0,3);
  const validRelics=regions.map(r=>r.relic);
  o.relics=[...new Set((Array.isArray(raw.relics)?raw.relics:[]).filter(x=>validRelics.includes(x)))];
@@ -867,7 +944,7 @@ function syncSummaries(){const ps=$("pauseSummary");
 function updateLifeBar(){const lf=$("lifefill");if(!lf)return;
  const pct=clamp(fin(state.life,0)/Math.max(1,fin(state.maxLife,100))*100,0,100);
  lf.style.width=pct+"%";lf.style.filter=pct<28?"brightness(1.5) saturate(1.6)":""}
-function hud(){state.life=clamp(fin(state.life,state.maxLife),0,fin(state.maxLife,100));$("life").textContent=Math.ceil(state.life)+"/"+state.maxLife;updateLifeBar();
+function hud(){state.coins=clampI(state.coins,0,0,9999);state.potions=clampI(state.potions,0,0,99);state.fragBank=(state.fragBank||[0,0,0,0]).map(v=>clampI(v,0,0,9999));state.life=clamp(fin(state.life,state.maxLife),0,fin(state.maxLife,100));$("life").textContent=Math.ceil(state.life)+"/"+state.maxLife;updateLifeBar();
  const ah=$("allyHud");if(ah)ah.textContent=state.allies.map(id=>{const a=ALLIES.find(x=>x.id===id);return a?a.icon:""}).join("");
  $("level").textContent=state.level;$("coins").textContent=state.coins;$("potions").textContent=state.potions;
  $("frags").textContent=state.frags+"/"+regions[state.region].need+" · guardados "+fragTotal();
@@ -979,7 +1056,7 @@ function mkEnemy(kind,x,y,region,idx){let t=ETYPES[kind],sc=enemyScale(region);
 function burst(x,y,color,n=14,sp=130){for(let i=0;i<n;i++){let a=Math.random()*7,v=sp*(.3+Math.random());
  spawnP({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:.5+Math.random()*.5,color,r:2+Math.random()*3.5,kind:i%3?"spark":"glow",grav:260,drag:.985})}}
 function floater(x,y,text,color="#fff",size=18){floaters.push({x,y,text,color,size,t:0})}
-function drop(x,y,kind){drops.push({x:x+(Math.random()-.5)*36,y:y+(Math.random()-.5)*30,kind,t:0,vx:(Math.random()-.5)*90,vy:-60-Math.random()*60})}
+function drop(x,y,kind){if(drops.length>80)drops=drops.filter(d=>d.kind==="frag"&&!d.got);drops.push({x:x+(Math.random()-.5)*36,y:y+(Math.random()-.5)*30,kind,t:0,vx:(Math.random()-.5)*90,vy:-60-Math.random()*60})}
 // ---------- poderes desbloqueáveis por nível ----------
 const POWERS=[
  {id:"dash",icon:"💨",name:"Eco Veloz",unlock:1,cost:20,cd:3.5,desc:"avanço rápido na direção do movimento"},
@@ -1669,7 +1746,7 @@ function validateEntities(){let repaired=0;
   if(typeof e.color!=="string"||!e.color)e.color="#57b46a"}
  const keep=(arr,keys)=>Array.isArray(arr)?arr.filter(o=>o&&keys.every(k=>isFinite(o[k]))):[];
  const n0=drops.length+projectiles.length+particles.length+floaters.length+rings.length+ghosts.length;
- drops=keep(drops,["x","y","t","vx","vy"]);projectiles=keep(projectiles,["x","y","vx","vy","t","dmg"]);
+ drops=keep(drops,["x","y","t","vx","vy"]).filter(d=>!d.got);if(drops.length>80)drops=drops.slice(-80);projectiles=keep(projectiles,["x","y","vx","vy","t","dmg"]);
  particles=keep(particles,["x","y","vx","vy","t","life","r"]);
  for(const p of particles){p.grav=fin(p.grav,260);p.drag=clamp(fin(p.drag,1),.5,1);p.rot=fin(p.rot,0);p.vr=fin(p.vr,0);p.grow=fin(p.grow,0);if(typeof p.kind!=="string")p.kind="spark";if(typeof p.color!=="string")p.color="#fff"}floaters=keep(floaters,["x","y","t","size"]);
  rings=keep(rings,["x","y","r","maxR","t","life","width"]);ghosts=keep(ghosts,["x","y","t","walk"]);
@@ -1776,7 +1853,7 @@ function updateInner(now){if(!isFinite(now))now=performance.now();
  const sp=dt>0?adist/dt:0; // velocidade real no chão (parede/portão não gera passo no lugar)
  player.moving=sp>26;
  if(Math.abs(player.vx)>30)player.face=player.vx>0?1:-1;
- player.faceCur=approachVal(fin(player.faceCur,player.face),player.face,9,dt); // flip rápido, sem pulo
+ player.faceCur=approachVal(fin(player.faceCur,player.face),player.face,7.2,dt); // virada legível (~0,25s), com volume no meio
  player._speedNorm=clamp(sp/300,0,1.35);
  player._lean=approachVal(fin(player._lean,0),clamp(player.vx/5200,-.055,.055),7,dt);
  player.walkAmp=approachVal(fin(player.walkAmp,0),clamp(sp/170,0,1),sp>26?7:9,dt);
@@ -1882,7 +1959,7 @@ function updateInner(now){if(!isFinite(now))now=performance.now();
  for(const d of drops){d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=Math.pow(.01,dt);d.vy*=Math.pow(.01,dt);
   let dist=Math.hypot(player.x-d.x,player.y-d.y);
   if(dist<(d.kind==="frag"?230:150)&&d.t>.35){d.x=lerp(d.x,player.x,dt*7);d.y=lerp(d.y,player.y,dt*7)}
-  if(dist<42&&d.t>.3){d.t=999;const r=regions[state.region];
+  if(dist<42&&d.t>.3&&!d.got){d.got=true;d.t=999;const r=regions[state.region];
     if(d.kind==="frag"){state.fragBank[state.region]=(state.fragBank[state.region]||0)+1;
      if(state.stage<=1&&state.frags<r.need){state.frags++;floater(player.x,player.y-66,"💠 "+r.frag+" "+state.frags+"/"+r.need,"#8fe3ff",19);sfx(880,1320,.25,"triangle",.14);
       if(state.frags>=r.need&&state.stage===1){state.stage=2;unlockAch("frags");say("💠 Fragmentos completos ("+state.frags+"/"+r.need+")! Volte a "+r.npcShort+" para o desafio.",5200)}
@@ -1892,7 +1969,7 @@ function updateInner(now){if(!isFinite(now))now=performance.now();
    else if(d.kind==="potion"){state.potions++;floater(player.x,player.y-66,"+1 🧪 poção","#8fe3a8",18)}
    else{state.coins+=10;floater(player.x,player.y-66,"+10 🪙","#ffe69b",17)}
    burst(player.x,player.y,"#ffe69b",10,90);hud();save()}}
- drops=drops.filter(d=>d.kind==="frag"||d.t<60); // 💠 necessário nunca expira
+ drops=drops.filter(d=>!d.got&&(d.kind==="frag"||d.t<60)); // 💠 necessário nunca expira, mas coletado sai na hora (sem pagar de novo)
  // transição entre mapas/regiões: câmera cola no boneco (nunca some ao cruzar), banner e missão coerente
  let ri=regions.findIndex(r=>player.x>=r.x0&&player.x<r.x1);if(ri<0)ri=3;
  if(transitionT>0)transitionT-=dt;
@@ -2200,7 +2277,7 @@ function limb(x,y,len,ang,w,color){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lin
 function drawPerson(x,y,opt){const{outfit,cloak,face=1,walk=0,moving=false,attackT=0,hat=null,scale:s=1,skin="#e8b58a",hair="#30241c",sprite=null,height=132,phase=0,amp,speedNorm,faceCur,lean=0}=opt;
  if(sprite&&spriteReady(sprite)){const ap=attackT>0?clamp(1-attackT/.38,0,1):-1;
   const lunge=ap>=0?Math.sin(ap*Math.PI)*46*face:0; // avanço forte do golpe
-  drawSpriteAnim(sprite,x+lunge,y+42,height*s,{face,faceCur:fin(faceCur,face),walk,moving,amp:fin(amp,moving?1:0),speedNorm:fin(speedNorm,moving?.65:0),lean,phase,attackP:ap,legs:true,pants:cloak,boot:"#5d3a24"});
+  drawSpriteAnim(sprite,x+lunge,y+42,height*s,{face,faceCur:fin(faceCur,face),walk,moving,amp:fin(amp,moving?1:0),speedNorm:fin(speedNorm,moving?.65:0),lean,phase,attackP:ap,legs:true,pants:cloak,boot:"#5d3a24",cape:cloak});
   if(ap>=0){ // arco da espada em camadas, maior, com flash no meio do golpe
    ctx.save();ctx.translate(x+lunge,y-34);ctx.scale(face,1);
    const a0=-2.35+ap*3.3;
@@ -2371,7 +2448,8 @@ function safeDraw(fn){ctx.save();try{fn()}catch(e){drawFailures++;
   try{ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.setLineDash([])}catch(e){}}}
 function draw(){validateEntities();ensureSanePosition();
  if(state.started){const ps0=playerScreen();
-  if(ps0.x<70||ps0.x>sw-70||ps0.y<(portrait?168:108)||ps0.y>sh-(portrait?282:202))centerCam()} // último recurso: boneco na área segura antes de desenharctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.fillStyle="#06130d";ctx.fillRect(0,0,sw,sh);
+  if(ps0.x<70||ps0.x>sw-70||ps0.y<(portrait?168:108)||ps0.y>sh-(portrait?282:202))centerCam()} // último recurso: boneco na área segura antes de desenhar
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";try{ctx.filter="none"}catch(e){}ctx.fillStyle="#06130d";ctx.fillRect(0,0,sw,sh); // limpa o frame: sem isso o brilho acumula e a tela fica branca
  let shx=shake?(Math.random()-.5)*shake:0,shy=shake?(Math.random()-.5)*shake:0;
  ctx.translate(sw/2+shx,sh/2+shy);ctx.scale(scale,scale);ctx.translate(-cam.x,-cam.y);
  safeDraw(drawGround);safeDraw(drawScenery);safeDraw(drawExpansionWorld);
