@@ -1,0 +1,33 @@
+name: Extrair FonoQuest
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP para a raiz
+        run: |
+          set -euo pipefail
+          if [ ! -f fonoquest-github-pages.zip ]; then echo "ZIP nao encontrado"; exit 0; fi
+          mkdir -p /tmp/fonoquest-extract
+          unzip -o fonoquest-github-pages.zip -d /tmp/fonoquest-extract
+          INDEX=$(find /tmp/fonoquest-extract -name index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
+          if [ -z "$INDEX" ]; then echo "index.html nao encontrado no ZIP"; find /tmp/fonoquest-extract -maxdepth 3 -type f; exit 1; fi
+          SRC=$(dirname "$INDEX")
+          echo "Origem: $SRC"
+          cp -a "$SRC"/. ./
+          rm -f fonoquest-github-pages.zip
+          rm -f .github/workflows/unzip.yml
+          rm -rf __MACOSX
+          find . -name .DS_Store -delete
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publica FonoQuest na raiz para GitHub Pages"
+          git push
