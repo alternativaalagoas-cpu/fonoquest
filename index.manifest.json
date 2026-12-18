@@ -1,0 +1,45 @@
+{
+  "background_color": "#062636",
+  "display": "fullscreen",
+  "icons": [
+    {
+      "sizes": "144x144",
+      "src": "index.144x144.png",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "sizes": "180x180",
+      "src": "index.180x180.png",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "sizes": "192x192",
+      "src": "index.192x192.png",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "sizes": "512x512",
+      "src": "index.512x512.png",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "sizes": "512x512",
+      "src": "index.maskable-512.png",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "name": "FonoQuest — Reino da Comunicação",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "short_name": "FonoQuest",
+  "description": "RPG isométrico de Fonoaudiologia: esquadrão, casos clínicos, Vila construível e chefes.",
+  "lang": "pt-BR",
+  "id": "./index.html",
+  "scope": "./",
+  "theme_color": "#062636"
+}
